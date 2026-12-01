@@ -1,0 +1,2059 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Executive Audit Command Center: PT Cakrawala Prima Perkasa</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: ['selector', '[data-theme="dark"]'],
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Libre Caslon Text"', 'Georgia', 'serif'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            paper: '#f7f4ec',
+            leaf: '#fffdf8',
+            cream: '#ece5d4',
+            band: '#e3dac4',
+            navy: '#14213d',
+            brass: '#b08d57',
+            darkbrass: '#8a6a35',
+            bottle: '#2d5a4a',
+            crimson: '#9b2c2c',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #f7f4ec;
+      --surface-low: #fffdf8;
+      --surface: #ece5d4;
+      --surface-high: #e3dac4;
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --secondary: #2d5a4a;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --desk-bg: #261d15;
+      --card-shadow: 0 8px 24px rgba(20, 33, 61, 0.08);
+      --book-shadow: 0 24px 50px rgba(10, 8, 6, 0.45);
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --background: #0d131f;
+      --surface-low: #151e30;
+      --surface: #1c2840;
+      --surface-high: #253452;
+      --on-surface: #e6ebf5;
+      --on-surface-variant: #9aa7be;
+      --outline: #d4af37;
+      --outline-variant: #2f3e5c;
+      --primary: #3b82f6;
+      --on-primary: #ffffff;
+      --secondary: #10b981;
+      --tertiary: #f59e0b;
+      --error: #ef4444;
+      --desk-bg: #070a10;
+      --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      --book-shadow: 0 24px 50px rgba(0, 0, 0, 0.75);
+    }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: 'Inter', sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    .font-charter {
+      font-family: 'Libre Caslon Text', Georgia, serif;
+    }
+
+    /* Editorial Card & Rule Styling */
+    .charter-card {
+      background-color: var(--surface-low);
+      border: 1px solid var(--outline-variant);
+      border-top: 3px solid var(--outline);
+      box-shadow: var(--card-shadow);
+      border-radius: 0.375rem;
+      transition: all 0.2s ease;
+    }
+
+    .charter-panel {
+      background-color: var(--surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: 0.375rem;
+    }
+
+    .brass-rule {
+      border-color: var(--outline);
+    }
+
+    .hairline-rule {
+      border-color: var(--outline-variant);
+    }
+
+    /* Custom Toggle Switch */
+    .aje-switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+    }
+    .aje-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .aje-slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: #9ca3af;
+      transition: .25s;
+      border-radius: 24px;
+    }
+    .aje-slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .25s;
+      border-radius: 50%;
+    }
+    input:checked + .aje-slider {
+      background-color: var(--secondary);
+    }
+    input:checked + .aje-slider:before {
+      transform: translateX(20px);
+    }
+
+    /* 3D Book Specific Styles */
+    .book-stage-wrapper {
+      background: radial-gradient(circle at 50% 25%, rgba(176, 141, 87, 0.12) 0%, transparent 75%), var(--desk-bg);
+      padding: 1.5rem 1rem 3rem 1rem;
+      border-radius: 0.5rem;
+      border: 2px solid var(--outline);
+      box-shadow: inset 0 0 40px rgba(0,0,0,0.5);
+    }
+
+    .book-frame {
+      max-width: 1200px;
+      margin: 0 auto;
+      background-color: #3d2a1d;
+      padding: 0.65rem;
+      border-radius: 0.5rem;
+      box-shadow: var(--book-shadow);
+      perspective: 1800px;
+    }
+
+    .book-spread {
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      border-radius: 0.25rem;
+      position: relative;
+      min-height: 620px;
+    }
+
+    .book-spine {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 47.6%;
+      width: 28px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, 
+        rgba(0,0,0,0.01) 0%, 
+        rgba(0,0,0,0.16) 35%, 
+        rgba(0,0,0,0.32) 50%, 
+        rgba(0,0,0,0.16) 65%, 
+        rgba(0,0,0,0.01) 100%);
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    @media (max-width: 1024px) {
+      .book-spread {
+        grid-template-columns: 1fr;
+      }
+      .book-spine {
+        display: none;
+      }
+    }
+
+    /* Stamp Animation */
+    @keyframes stampPop {
+      0% { transform: scale(1.6) rotate(-8deg); opacity: 0; }
+      100% { transform: scale(1) rotate(-2deg); opacity: 1; }
+    }
+    .stamp-badge {
+      animation: stampPop 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Custom Range Slider */
+    input[type="range"] {
+      accent-color: var(--outline);
+    }
+
+    /* Teacher Note Cue */
+    .teacher-cue-box {
+      display: none;
+    }
+    body.mode-teacher .teacher-cue-box {
+      display: block;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- TOP GLOBAL EXECUTIVE HEADER BAR                                       -->
+  <!-- ===================================================================== -->
+  <header class="bg-[#14213d] text-[#f7f4ec] border-b-2 border-[#b08d57] sticky top-0 z-50 shadow-lg">
+    <div class="max-w-[1440px] mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+      
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded bg-[#b08d57]/20 border border-[#b08d57] flex items-center justify-center text-[#b08d57] shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-[11px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-[#b08d57] text-[#14213d]">KKP-ENG-2023-SALES</span>
+            <span class="text-xs text-[#d9cfb8] font-medium">KAP Tanuwidjaja & Rekan • Tahun Buku 2023</span>
+          </div>
+          <h1 class="font-charter text-lg md:text-xl font-bold tracking-wide text-white leading-tight mt-0.5">
+            EXECUTIVE AUDIT COMMAND CENTER — PT Cakrawala Prima Perkasa
+          </h1>
+        </div>
+      </div>
+
+      <!-- Mode Switcher & Global Tools -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <!-- Main View Switcher: Command Center vs 3D Living Book -->
+        <div class="bg-[#0d1629] p-1 rounded border border-[#b08d57]/50 flex items-center">
+          <button id="view-btn-dashboard" onclick="switchMainView('dashboard')" class="px-3 py-1.5 rounded text-xs font-bold transition-all bg-[#b08d57] text-[#14213d] flex items-center gap-1.5">
+            <span>📊</span> Command Center
+          </button>
+          <button id="view-btn-book" onclick="switchMainView('book')" class="px-3 py-1.5 rounded text-xs font-bold transition-all text-[#f7f4ec] hover:text-[#b08d57] flex items-center gap-1.5">
+            <span>📖</span> Living Book 3D
+          </button>
+        </div>
+
+        <button onclick="toggleAudio()" id="btn-audio" class="px-2.5 py-1.5 rounded border border-[#b08d57]/60 text-xs font-medium hover:bg-[#b08d57]/20 transition flex items-center gap-1" title="Aktifkan/Matikan Efek Suara">
+          <span id="audio-icon">🔊</span> <span id="audio-text" class="hidden sm:inline">Suara</span>
+        </button>
+
+        <button onclick="toggleTeacherMode()" id="btn-teacher" class="px-2.5 py-1.5 rounded border border-[#b08d57]/60 text-xs font-medium hover:bg-[#b08d57]/20 transition flex items-center gap-1" title="Tampilkan Poin Diskusi Dosen/Instruktur">
+          <span>🎓</span> <span id="teacher-text">Mode Guru: Off</span>
+        </button>
+
+        <button onclick="toggleTheme()" id="btn-theme" class="px-2.5 py-1.5 rounded border border-[#b08d57] bg-[#b08d57]/10 text-xs font-semibold hover:bg-[#b08d57]/30 transition flex items-center gap-1">
+          <span id="theme-icon">🌓</span> <span id="theme-text">Mode Kertas</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN WORKSPACE CONTAINER                                              -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 py-6 space-y-6">
+
+    <!-- =================================================================== -->
+    <!-- SECTION 1: REAL-TIME EXECUTIVE KPI STRIP & OPINION STATUS BANNER    -->
+    <!-- =================================================================== -->
+    <section aria-label="Ringkasan Eksekutif & Status Opini">
+      <!-- Dynamic Audit Opinion Status Bar -->
+      <div id="opinion-banner" class="mb-5 p-4 rounded-md border-2 transition-all duration-300 flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-[#2d5a4a]/10 border-[#2d5a4a]">
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div id="opinion-icon-box" class="w-12 h-12 rounded-md bg-[#2d5a4a] text-white flex items-center justify-center text-2xl font-bold shrink-0 shadow">
+            ✓
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-[11px] font-extrabold uppercase tracking-widest px-2 py-0.5 rounded bg-[#14213d] text-[#f7f4ec]" id="opinion-standard-pill">SA 700 & SA 706</span>
+              <span class="text-xs font-bold uppercase tracking-wider text-[#2d5a4a]" id="opinion-status-tag">6 DARI 6 USULAN AJE DISETUJUI MANAJEMEN</span>
+            </div>
+            <h2 id="opinion-headline" class="font-charter text-lg sm:text-xl font-bold mt-0.5 text-[#14213d] dark:text-white">
+              OPINI TANPA MODIFIKASIAN (UNMODIFIED OPINION) — DENGAN PENEKANAN SUATU HAL
+            </h2>
+            <p id="opinion-subtext" class="text-xs sm:text-sm opacity-90 mt-0.5">
+              Laporan keuangan menyajikan secara wajar posisi keuangan PT Cakrawala Prima Perkasa per 31 Des 2023. Disertai Paragraf Penekanan Suatu Hal (Emphasis of Matter) atas pengungkapan transaksi pihak berelasi PT Sentosa Motor (SA 550).
+            </p>
+          </div>
+        </div>
+
+        <div class="flex sm:flex-col items-end justify-between shrink-0 gap-2 border-t lg:border-t-0 pt-2 lg:pt-0 border-current/20">
+          <div class="text-right">
+            <div class="text-[11px] uppercase tracking-wider font-semibold opacity-75">Salah Saji Belum Dikoreksi (Unadjusted)</div>
+            <div id="unadjusted-ebt-pill" class="text-base sm:text-lg font-extrabold text-[#2d5a4a]">Rp 0 (0,0% EBT)</div>
+          </div>
+          <div class="flex gap-1.5">
+            <button onclick="setAllAje(true)" class="px-2.5 py-1 text-xs font-bold rounded bg-[#14213d] text-[#f7f4ec] hover:opacity-90 transition">
+              Setujui Semua AJE
+            </button>
+            <button onclick="setAllAje(false)" class="px-2.5 py-1 text-xs font-bold rounded bg-[#9b2c2c] text-white hover:opacity-90 transition">
+              Tolak Semua (Simulasi Adverse)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Core KPI Comparison Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        
+        <!-- KPI 1: Total Penjualan -->
+        <div class="charter-card p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-start gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#8a6a35] dark:text-[#d4af37]">1. Total Penjualan Bersih</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-[#ece5d4] dark:bg-[#1c2840] text-[#14213d] dark:text-blue-300">Akun #41100</span>
+            </div>
+            <div class="mt-2 flex items-baseline justify-between">
+              <div>
+                <div class="text-[11px] opacity-70">Saldo Audited (Aktif):</div>
+                <div id="kpi-sales-audited" class="font-charter text-xl sm:text-2xl font-bold text-[#14213d] dark:text-white">Rp 53.310.000.000</div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-3 pt-2.5 border-t hairline-rule text-xs space-y-1">
+            <div class="flex justify-between">
+              <span class="opacity-75">Saldo Unaudited Klien:</span>
+              <span class="font-semibold">Rp 54.200.000.000</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="opacity-75">Koreksi Audit Bersih:</span>
+              <span id="kpi-sales-delta" class="font-bold text-[#9b2c2c] dark:text-red-400">-Rp 890.000.000 (-1,64%)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI 2: Laba Sebelum Pajak (EBT) -->
+        <div class="charter-card p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-start gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#8a6a35] dark:text-[#d4af37]">2. Laba Sebelum Pajak (EBT)</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-[#9b2c2c]/15 text-[#9b2c2c] dark:text-red-300">Benchmark PM 5,2%</span>
+            </div>
+            <div class="mt-2 flex items-baseline justify-between">
+              <div>
+                <div class="text-[11px] opacity-70">Saldo Audited (Aktif):</div>
+                <div id="kpi-ebt-audited" class="font-charter text-xl sm:text-2xl font-bold text-[#14213d] dark:text-white">Rp 2.447.000.000</div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-3 pt-2.5 border-t hairline-rule text-xs space-y-1">
+            <div class="flex justify-between">
+              <span class="opacity-75">Saldo Unaudited Klien:</span>
+              <span class="font-semibold">Rp 3.850.000.000</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="opacity-75">Selisih Laba (Overstated):</span>
+              <span id="kpi-ebt-delta" class="font-bold text-[#9b2c2c] dark:text-red-400">-Rp 1.403.000.000 (-36,44%)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI 3: Piutang Usaha Bruto -->
+        <div class="charter-card p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-start gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#8a6a35] dark:text-[#d4af37]">3. Piutang Usaha Bruto</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-[#ece5d4] dark:bg-[#1c2840] text-[#14213d] dark:text-blue-300">Akun Kontrol #11200</span>
+            </div>
+            <div class="mt-2 flex items-baseline justify-between">
+              <div>
+                <div class="text-[11px] opacity-70">Saldo Audited (Aktif):</div>
+                <div id="kpi-ar-audited" class="font-charter text-xl sm:text-2xl font-bold text-[#14213d] dark:text-white">Rp 13.310.000.000</div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-3 pt-2.5 border-t hairline-rule text-xs space-y-1">
+            <div class="flex justify-between">
+              <span class="opacity-75">Saldo Unaudited Klien:</span>
+              <span class="font-semibold">Rp 14.850.000.000</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="opacity-75">Eliminasi Piutang Bersih:</span>
+              <span id="kpi-ar-delta" class="font-bold text-[#9b2c2c] dark:text-red-400">-Rp 1.540.000.000 (-10,37%)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI 4: Cadangan Kerugian Penurunan Nilai (ECL) -->
+        <div class="charter-card p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-start gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#8a6a35] dark:text-[#d4af37]">4. Cadangan Kerugian (ECL)</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-[#2d5a4a]/15 text-[#2d5a4a] dark:text-emerald-300">PSAK 71 • #11210</span>
+            </div>
+            <div class="mt-2 flex items-baseline justify-between">
+              <div>
+                <div class="text-[11px] opacity-70">Cadangan Audited (Aktif):</div>
+                <div id="kpi-ecl-audited" class="font-charter text-xl sm:text-2xl font-bold text-[#14213d] dark:text-white">Rp 950.000.000</div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-3 pt-2.5 border-t hairline-rule text-xs space-y-1">
+            <div class="flex justify-between">
+              <span class="opacity-75">Cadangan Buku Klien:</span>
+              <span class="font-semibold">Rp 297.000.000</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="opacity-75">Kurang Catat (Understated):</span>
+              <span id="kpi-ecl-delta" class="font-bold text-[#2d5a4a] dark:text-emerald-400">+Rp 653.000.000 (+219,8%)</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 1: EXECUTIVE COMMAND CENTER DASHBOARD                          -->
+    <!-- =================================================================== -->
+    <div id="main-view-dashboard" class="space-y-6">
+
+      <!-- Teacher Cue Global Notice -->
+      <div class="teacher-cue-box p-4 rounded-md bg-[#14213d] text-[#f7f4ec] border-2 border-dashed border-[#b08d57] text-sm">
+        <div class="font-bold text-[#b08d57] uppercase tracking-wider text-xs mb-1">🎓 Panduan Instruktur / Dosen (Mode Guru Aktif)</div>
+        Gunakan panel <strong>Simulator Usulan AJE</strong> di bawah untuk memperagakan bagaimana penolakan manajemen atas satu saja jurnal material (misalnya AJE-03 Faktur Fiktif Rp 580 Jt atau AJE-06 Cadangan Piutang Rp 653 Jt) langsung melampaui Planning Materiality (Rp 200,2 Jt) dan mengubah opini dari <em>Unmodified</em> menjadi <em>Adverse Opinion (SA 705)</em>.
+      </div>
+
+      <!-- SECTION 2: AJE CONTROL WORKBENCH & VISUAL COMPARISON CHART -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left 7 Cols: Interactive Proposed AJE Control Table -->
+        <div class="lg:col-span-7 charter-card p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b-2 brass-rule">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-[#8a6a35]">KERTAS KERJA IKHTISAR PENYESUAIAN AUDIT</span>
+              <h3 class="font-charter text-lg font-bold text-[#14213d] dark:text-white">Panel Kontrol & Simulator 6 Usulan AJE (KKP-ENG-2023)</h3>
+            </div>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded bg-[#ece5d4] dark:bg-[#1c2840] text-[#14213d] dark:text-amber-300">
+              Total Nilai Jurnal: Rp 2.753.000.000
+            </span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-[#e3dac4] dark:bg-[#1c2840] text-[#14213d] dark:text-white border-y hairline-rule">
+                  <th class="py-2.5 px-3 font-bold">Kode & Asersi</th>
+                  <th class="py-2.5 px-3 font-bold">Uraian Ayat Jurnal Penyesuaian (Dr / Cr)</th>
+                  <th class="py-2.5 px-3 font-bold text-right">Dampak Piutang</th>
+                  <th class="py-2.5 px-3 font-bold text-right">Dampak EBT</th>
+                  <th class="py-2.5 px-3 font-bold text-center">Setujui?</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y hairline-rule">
+                <!-- AJE 01 & 01B -->
+                <tr class="hover:bg-[#ece5d4]/50 dark:hover:bg-white/5 transition">
+                  <td class="py-3 px-3 align-top">
+                    <div class="font-bold text-[#14213d] dark:text-blue-300">AJE-01 & 01B</div>
+                    <span class="inline-block mt-0.5 text-[10px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300 font-semibold">Keterjadian / PSAK 72</span>
+                  </td>
+                  <td class="py-3 px-3 align-top">
+                    <div class="font-semibold text-[#14213d] dark:text-white">Pembatalan Penjualan Konsinyasi PT Bintang Timur</div>
+                    <div class="text-[11px] opacity-80 mt-0.5">
+                      [Dr] Penjualan Rp 200 Jt | [Cr] Piutang Usaha Rp 200 Jt<br>
+                      [Dr] Persediaan Rp 140 Jt | [Cr] Beban Pokok Penjualan (HPP) Rp 140 Jt
+                    </div>
+                  </td>
+                  <td class="py-3 px-3 align-top text-right font-semibold text-[#9b2c2c] dark:text-red-400">-Rp 200 Jt</td>
+                  <td class="py-3 px-3 align-top text-right font-semibold text-[#9b2c2c] dark:text-red-400">-Rp 60 Jt</td>
+                  <td class="py-3 px-3 align-top text-center">
+                    <label class="aje-switch" title="Toggle Persetujuan AJE-01">
+                      <input type="checkbox" id="toggle-aje-1" checked onchange="syncAjeState(1, this.checked)">
+                      <span class="aje-slider"></span>
+                    </label>
+                  </td>
+                </tr>
+
+                <!-- AJE 02 -->
+                <tr class="hover:bg-[#ece5d4]/50 dark:hover:bg-white/5 transition">
+                  <td class="py-3 px-3 align-top">
+                    <div class="font-bold text-[#14213d] dark:text-blue-300">AJE-02</div>
+                    <span class="inline-block mt-0.5 text-[10px] px-1.5 py-0.5 rounded bg-blue-500/15 text-blue-800 dark:text-blue-300 font-semibold">Pisah Batas Kas</span>
+                  </td>
+                  <td class="py-3 px-3 align-top">
+                    <div class="font-semibold text-[#14213d] dark:text-white">Pencatatan Pelunasan Kas Transit Akhir Tahun</div>
+                    <div class="text-[11px] opacity-80 mt-0.5">
+                      [Dr] Kas dalam Perjalanan (Transit) Rp 650 Jt | [Cr] Piutang Usaha Rp 650 Jt
+                    </div>
+                  </td>
+                  <td class="py-3 px-3 align-top text-right font-semibold text-[#9b2c2c] dark:text-red-400">-Rp 650 Jt</td>
+                  <td class="py-3 px-3 align-top text-right font-semibold opacity-60">Rp 0</td>
+                  <td class="py-3 px-3 align-top text-center">
+                    <label class="aje-switch" title="Toggle Persetujuan AJE-02">
+                      <input type="checkbox" id="toggle-aje-2" checked onchange="syncAjeState(2, this.checked)">
+                      <span class="aje-slider"></span>
+                    </label>
+                  </td>
+                </tr>
+
+                <!-- AJE 03 -->
+                <tr class="bg-[#9b2c2c]/5 hover:bg-[#9b2c2c]/10 transition">
+                  <td class="py-3 px-3 align-top">
+                    <div class="font-bold text-[#9b2c2c] dark:text-red-400">AJE-03</div>
+                    <span class="inline-block mt-0.5 text-[10px] px-1.5 py-0.5 rounded bg-[#9b2c2c] text-white font-bold">FRAUD ISA 240</span>
+                  </td>
+                  <td class="py-3 px-3 align-top">
+                    <div class="font-semibold text-[#9b2c2c] dark:text-red-300">Eliminasi Faktur Fiktif FP-2023-8814 (PT Gemilang Autoparts)</div>
+                    <div class="text-[11px] opacity-80 mt-0.5">
+                      [Dr] Penjualan Rp 580 Jt | [Cr] Piutang Usaha Rp 580 Jt (Tanpa SJ/DO & Konfirmasi Membantah)
+                    </div>
+                  </td>
+                  <td class="py-3 px-3 align-top text-right font-bold text-[#9b2c2c] dark:text-red-400">-Rp 580 Jt</td>
+                  <td class="py-3 px-3 align-top text-right font-bold text-[#9b2c2c] dark:text-red-400">-Rp 580 Jt</td>
+                  <td class="py-3 px-3 align-top text-center">
+                    <label class="aje-switch" title="Toggle Persetujuan AJE-03">
+                      <input type="checkbox" id="toggle-aje-3" checked onchange="syncAjeState(3, this.checked)">
+                      <span class="aje-slider"></span>
+                    </label>
+                  </td>
+                </tr>
+
+                <!-- AJE 04 -->
+                <tr class="hover:bg-[#ece5d4]/50 dark:hover:bg-white/5 transition">
+                  <td class="py-3 px-3 align-top">
+                    <div class="font-bold text-[#14213d] dark:text-blue-300">AJE-04</div>
+                    <span class="inline-block mt-0.5 text-[10px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300 font-semibold">Cut-off (Overstated)</span>
+                  </td>
+                  <td class="py-3 px-3 align-top">
+                    <div class="font-semibold text-[#14213d] dark:text-white">Koreksi Pisah Batas FOB Destination FP-2023-8813 (PT Sentosa Motor)</div>
+                    <div class="text-[11px] opacity-80 mt-0.5">
+                      [Dr] Penjualan Rp 320 Jt | [Cr] Piutang Usaha Rp 320 Jt (Barang baru tiba 4 Jan 2024)
+                    </div>
+                  </td>
+                  <td class="py-3 px-3 align-top text-right font-semibold text-[#9b2c2c] dark:text-red-400">-Rp 320 Jt</td>
+                  <td class="py-3 px-3 align-top text-right font-semibold text-[#9b2c2c] dark:text-red-400">-Rp 320 Jt</td>
+                  <td class="py-3 px-3 align-top text-center">
+                    <label class="aje-switch" title="Toggle Persetujuan AJE-04">
+                      <input type="checkbox" id="toggle-aje-4" checked onchange="syncAjeState(4, this.checked)">
+                      <span class="aje-slider"></span>
+                    </label>
+                  </td>
+                </tr>
+
+                <!-- AJE 05 -->
+                <tr class="hover:bg-[#ece5d4]/50 dark:hover:bg-white/5 transition">
+                  <td class="py-3 px-3 align-top">
+                    <div class="font-bold text-[#2d5a4a] dark:text-emerald-400">AJE-05</div>
+                    <span class="inline-block mt-0.5 text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 font-semibold">Completeness</span>
+                  </td>
+                  <td class="py-3 px-3 align-top">
+                    <div class="font-semibold text-[#14213d] dark:text-white">Pencatatan Unrecorded Sales FOB Shipping Point SJ-2023-7453 (PT Mitra Kencana)</div>
+                    <div class="text-[11px] opacity-80 mt-0.5">
+                      [Dr] Piutang Usaha Rp 210 Jt | [Cr] Penjualan Rp 210 Jt (Dikirim 30 Des 2023, difakturkan 2 Jan 2024)
+                    </div>
+                  </td>
+                  <td class="py-3 px-3 align-top text-right font-semibold text-[#2d5a4a] dark:text-emerald-400">+Rp 210 Jt</td>
+                  <td class="py-3 px-3 align-top text-right font-semibold text-[#2d5a4a] dark:text-emerald-400">+Rp 210 Jt</td>
+                  <td class="py-3 px-3 align-top text-center">
+                    <label class="aje-switch" title="Toggle Persetujuan AJE-05">
+                      <input type="checkbox" id="toggle-aje-5" checked onchange="syncAjeState(5, this.checked)">
+                      <span class="aje-slider"></span>
+                    </label>
+                  </td>
+                </tr>
+
+                <!-- AJE 06 -->
+                <tr class="hover:bg-[#ece5d4]/50 dark:hover:bg-white/5 transition">
+                  <td class="py-3 px-3 align-top">
+                    <div class="font-bold text-[#14213d] dark:text-blue-300">AJE-06</div>
+                    <span class="inline-block mt-0.5 text-[10px] px-1.5 py-0.5 rounded bg-purple-500/15 text-purple-800 dark:text-purple-300 font-semibold">Penilaian PSAK 71</span>
+                  </td>
+                  <td class="py-3 px-3 align-top">
+                    <div class="font-semibold text-[#14213d] dark:text-white">Penyesuaian Kekurangan Cadangan Kerugian Piutang (ECL & SA 550)</div>
+                    <div class="text-[11px] opacity-80 mt-0.5">
+                      [Dr] Beban Kerugian Penurunan Nilai Rp 653 Jt | [Cr] Cadangan Kerugian Piutang Rp 653 Jt
+                    </div>
+                  </td>
+                  <td class="py-3 px-3 align-top text-right font-semibold opacity-75">NRV -Rp 653 Jt</td>
+                  <td class="py-3 px-3 align-top text-right font-bold text-[#9b2c2c] dark:text-red-400">-Rp 653 Jt</td>
+                  <td class="py-3 px-3 align-top text-center">
+                    <label class="aje-switch" title="Toggle Persetujuan AJE-06">
+                      <input type="checkbox" id="toggle-aje-6" checked onchange="syncAjeState(6, this.checked)">
+                      <span class="aje-slider"></span>
+                    </label>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Visual Comparison Bar Chart & Net Realizable Value Summary -->
+        <div class="lg:col-span-5 charter-card p-5 flex flex-col justify-between">
+          <div>
+            <div class="pb-3 mb-4 border-b-2 brass-rule">
+              <span class="text-[11px] font-bold uppercase tracking-widest text-[#8a6a35]">KOMPARASI VISUAL POSISI KEUANGAN</span>
+              <h3 class="font-charter text-lg font-bold text-[#14213d] dark:text-white">Grafik Unaudited vs Audited (Real-Time)</h3>
+            </div>
+
+            <!-- Visual Bars Container -->
+            <div class="space-y-4 text-xs">
+              
+              <!-- Chart Item 1: Penjualan -->
+              <div class="space-y-1.5">
+                <div class="flex justify-between font-semibold">
+                  <span>1. Penjualan Bersih</span>
+                  <span id="chart-label-sales" class="text-[#14213d] dark:text-blue-300">Audited: Rp 53,31 M / Unaudited: Rp 54,20 M</span>
+                </div>
+                <div class="w-full bg-[#e3dac4] dark:bg-slate-800 h-6 rounded overflow-hidden relative flex items-center">
+                  <div class="h-full bg-[#c2bba9] dark:bg-slate-600 absolute top-0 left-0" style="width: 100%;" title="Unaudited: Rp 54,20 M"></div>
+                  <div id="chart-bar-sales" class="h-full bg-[#14213d] dark:bg-blue-500 relative z-10 transition-all duration-300 flex items-center pl-2 text-[10px] text-white font-bold" style="width: 98.3%;">
+                    98,4%
+                  </div>
+                </div>
+              </div>
+
+              <!-- Chart Item 2: Piutang Usaha Bruto -->
+              <div class="space-y-1.5">
+                <div class="flex justify-between font-semibold">
+                  <span>2. Piutang Usaha Bruto (#11200)</span>
+                  <span id="chart-label-ar" class="text-[#14213d] dark:text-blue-300">Audited: Rp 13,31 M / Unaudited: Rp 14,85 M</span>
+                </div>
+                <div class="w-full bg-[#e3dac4] dark:bg-slate-800 h-6 rounded overflow-hidden relative flex items-center">
+                  <div class="h-full bg-[#c2bba9] dark:bg-slate-600 absolute top-0 left-0" style="width: 100%;"></div>
+                  <div id="chart-bar-ar" class="h-full bg-[#8a6a35] dark:bg-amber-500 relative z-10 transition-all duration-300 flex items-center pl-2 text-[10px] text-white font-bold" style="width: 89.6%;">
+                    89,6%
+                  </div>
+                </div>
+              </div>
+
+              <!-- Chart Item 3: Laba Sebelum Pajak (EBT) -->
+              <div class="space-y-1.5">
+                <div class="flex justify-between font-semibold">
+                  <span>3. Laba Sebelum Pajak (EBT)</span>
+                  <span id="chart-label-ebt" class="text-[#9b2c2c] dark:text-red-400">Audited: Rp 2,447 M / Unaudited: Rp 3,850 M</span>
+                </div>
+                <div class="w-full bg-[#e3dac4] dark:bg-slate-800 h-6 rounded overflow-hidden relative flex items-center">
+                  <div class="h-full bg-[#c2bba9] dark:bg-slate-600 absolute top-0 left-0" style="width: 100%;"></div>
+                  <div id="chart-bar-ebt" class="h-full bg-[#2d5a4a] dark:bg-emerald-500 relative z-10 transition-all duration-300 flex items-center pl-2 text-[10px] text-white font-bold" style="width: 63.56%;">
+                    63,6%
+                  </div>
+                </div>
+              </div>
+
+              <!-- Chart Item 4: Cadangan Kerugian Piutang (ECL) -->
+              <div class="space-y-1.5">
+                <div class="flex justify-between font-semibold">
+                  <span>4. Cadangan Kerugian Piutang (ECL #11210)</span>
+                  <span id="chart-label-ecl" class="text-[#2d5a4a] dark:text-emerald-400">Audited: Rp 950 Jt / Unaudited: Rp 297 Jt</span>
+                </div>
+                <div class="w-full bg-[#e3dac4] dark:bg-slate-800 h-6 rounded overflow-hidden relative flex items-center">
+                  <div class="h-full bg-[#c2bba9] dark:bg-slate-600 absolute top-0 left-0 z-10 flex items-center pl-2 text-[10px] text-slate-900 font-bold" style="width: 31.26%;" title="Unaudited Rp 297 Jt">
+                    Buku: 31%
+                  </div>
+                  <div id="chart-bar-ecl" class="h-full bg-[#9b2c2c] dark:bg-red-600 relative z-0 transition-all duration-300 flex items-center justify-end pr-2 text-[10px] text-white font-bold" style="width: 100%;">
+                    Audited: Rp 950 Jt (100%)
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- NRV Calculation Box -->
+          <div class="mt-5 p-3.5 charter-panel text-xs space-y-2">
+            <div class="font-bold uppercase tracking-wider text-[#14213d] dark:text-amber-300 flex justify-between items-center">
+              <span>Nilai Realisasi Bersih (Net Realizable Value - NRV) Piutang</span>
+              <span class="px-2 py-0.5 rounded bg-[#14213d] text-white text-[10px]">Asersi Penilaian</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 pt-1 text-center">
+              <div class="p-2 rounded bg-white/60 dark:bg-slate-900/60 border hairline-rule">
+                <div class="text-[10px] opacity-75">Piutang Bruto Audited</div>
+                <div id="nrv-gross" class="font-bold text-sm mt-0.5">Rp 13.310 Jt</div>
+              </div>
+              <div class="p-2 rounded bg-white/60 dark:bg-slate-900/60 border hairline-rule">
+                <div class="text-[10px] opacity-75">Cadangan ECL Audited</div>
+                <div id="nrv-ecl" class="font-bold text-sm text-[#9b2c2c] dark:text-red-400 mt-0.5">(Rp 950 Jt)</div>
+              </div>
+              <div class="p-2 rounded bg-[#2d5a4a]/15 border border-[#2d5a4a]">
+                <div class="text-[10px] font-semibold text-[#2d5a4a] dark:text-emerald-300">NRV Piutang Bersih</div>
+                <div id="nrv-net" class="font-extrabold text-sm text-[#14213d] dark:text-white mt-0.5">Rp 12.360 Jt</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- SECTION 3: 5 INTERACTIVE ANALYTICAL MODULES (TABS PER CHAPTER)    -->
+      <!-- ================================================================= -->
+      <section class="charter-card overflow-hidden">
+        <!-- Module Navigation Tabs -->
+        <div class="bg-[#ece5d4] dark:bg-[#151e30] border-b-2 brass-rule px-4 pt-3 flex items-center gap-2 overflow-x-auto">
+          <button onclick="switchModuleTab(1)" id="mod-tab-1" class="px-4 py-2.5 text-xs font-bold rounded-t-md border-t-2 border-x border-[#b08d57] bg-[#fffdf8] dark:bg-[#0d131f] text-[#14213d] dark:text-amber-300 whitespace-nowrap transition">
+            🧮 Tab 1: Kalkulator Materialitas (Bab 1)
+          </button>
+          <button onclick="switchModuleTab(2)" id="mod-tab-2" class="px-4 py-2.5 text-xs font-semibold rounded-t-md border-t-2 border-transparent hover:bg-white/50 dark:hover:bg-white/5 whitespace-nowrap transition">
+            📂 Tab 2: Three-Way Match & Rekonsiliasi GL (Bab 2)
+          </button>
+          <button onclick="switchModuleTab(3)" id="mod-tab-3" class="px-4 py-2.5 text-xs font-semibold rounded-t-md border-t-2 border-transparent hover:bg-white/50 dark:hover:bg-white/5 whitespace-nowrap transition">
+            🚚 Tab 3: Peta Logistik Cut-Off PSAK 72 (Bab 3)
+          </button>
+          <button onclick="switchModuleTab(4)" id="mod-tab-4" class="px-4 py-2.5 text-xs font-semibold rounded-t-md border-t-2 border-transparent hover:bg-white/50 dark:hover:bg-white/5 whitespace-nowrap transition">
+            📊 Tab 4: Aging Schedule & Pihak Berelasi (Bab 4)
+          </button>
+          <button onclick="switchModuleTab(5)" id="mod-tab-5" class="px-4 py-2.5 text-xs font-semibold rounded-t-md border-t-2 border-transparent hover:bg-white/50 dark:hover:bg-white/5 whitespace-nowrap transition">
+            🏆 Tab 5: Progres Belajar, Miskonsepsi & Kuis (Bab 5)
+          </button>
+        </div>
+
+        <!-- TAB 1 CONTENT: MATERIALITY CALCULATOR & FINDING EVALUATOR -->
+        <div id="mod-content-1" class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 space-y-4">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-[#8a6a35]">ARENS CHAPTER 14 & ISA 320 / SA 320</span>
+              <h4 class="font-charter text-xl font-bold text-[#14213d] dark:text-white mt-0.5">Simulator Ambang Batas Materialitas Dinamis</h4>
+              <p class="text-xs opacity-85 mt-1 leading-relaxed">
+                KAP Tanuwidjaja & Rekan menetapkan <strong>Laba Sebelum Pajak (EBT Unaudited = Rp 3,85 Miliar)</strong> sebagai basis penentuan materialitas karena PT Cakrawala Prima Perkasa merupakan entitas berorientasi laba. Geser slider untuk mensimulasikan perubahan basis EBT:
+              </p>
+            </div>
+
+            <div class="p-4 charter-panel space-y-4">
+              <div class="flex justify-between items-center">
+                <label for="dash-ebt-slider" class="text-xs font-bold">Basis Laba Sebelum Pajak (EBT):</label>
+                <span id="dash-ebt-display" class="px-3 py-1 rounded bg-[#14213d] text-[#f7f4ec] font-bold text-sm">Rp 3.850.000.000</span>
+              </div>
+              <input type="range" id="dash-ebt-slider" min="1000000000" max="8000000000" step="50000000" value="3850000000" oninput="updateDashMateriality()" class="w-full cursor-pointer">
+              <div class="flex justify-between text-[11px] opacity-70">
+                <span>Rp 1,00 Miliar</span>
+                <button onclick="resetEbtDefault()" class="underline font-semibold text-[#8a6a35] dark:text-amber-300">Reset ke Kasus PT Cakrawala (Rp 3,85 M)</button>
+                <span>Rp 8,00 Miliar</span>
+              </div>
+
+              <!-- 3 Materiality Tiers -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                <div class="p-3 rounded bg-white dark:bg-slate-900 border border-[#b08d57] text-center">
+                  <div class="text-[11px] font-bold uppercase text-[#8a6a35]">Planning Materiality (5,2%)</div>
+                  <div id="dash-pm-val" class="font-charter text-lg font-bold text-[#14213d] dark:text-white mt-1">Rp 200,2 Jt</div>
+                  <div class="text-[10px] opacity-75 mt-0.5">Ambang Opini Laporan</div>
+                </div>
+                <div class="p-3 rounded bg-white dark:bg-slate-900 border border-[#2d5a4a] text-center">
+                  <div class="text-[11px] font-bold uppercase text-[#2d5a4a] dark:text-emerald-400">Performance Mat. / TE (70%)</div>
+                  <div id="dash-te-val" class="font-charter text-lg font-bold text-[#2d5a4a] dark:text-emerald-300 mt-1">Rp 140,1 Jt</div>
+                  <div class="text-[10px] opacity-75 mt-0.5">Batas Toleransi Per Akun</div>
+                </div>
+                <div class="p-3 rounded bg-white dark:bg-slate-900 border hairline-rule text-center">
+                  <div class="text-[11px] font-bold uppercase opacity-75">Clearly Trivial / SUM (5%)</div>
+                  <div id="dash-sum-val" class="font-charter text-lg font-bold mt-1">Rp 10,0 Jt</div>
+                  <div class="text-[10px] opacity-75 mt-0.5">Ambang Sepele Diabaikan</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Col: Finding Nominal Evaluator -->
+          <div class="lg:col-span-6 space-y-4">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-[#8a6a35]">EVALUATOR SIGNIFIKANSI TEMUAN AUDIT</span>
+              <h4 class="font-charter text-xl font-bold text-[#14213d] dark:text-white mt-0.5">Simulasi Uji Nominal Salah Saji</h4>
+              <p class="text-xs opacity-85 mt-1">
+                Masukkan nominal temuan atau klik salah satu skenario temuan audit PT Cakrawala di bawah ini untuk melihat keputusan disposisi auditor:
+              </p>
+            </div>
+
+            <div class="p-4 charter-panel space-y-3">
+              <div class="flex flex-wrap gap-2">
+                <button onclick="evaluateDashFinding(6000000, 'Selisih Pembulatan Faktur Reguler')" class="px-3 py-1.5 rounded text-xs font-semibold bg-white dark:bg-slate-800 border hairline-rule hover:border-[#b08d57] transition">
+                  Kasus A: Rp 6 Juta (Trivial)
+                </button>
+                <button onclick="evaluateDashFinding(85000000, 'Selisih Diskon Volume Pelanggan')" class="px-3 py-1.5 rounded text-xs font-semibold bg-white dark:bg-slate-800 border hairline-rule hover:border-[#b08d57] transition">
+                  Kasus B: Rp 85 Juta (SUM Schedule)
+                </button>
+                <button onclick="evaluateDashFinding(320000000, 'Cut-off FOB Destination PT Sentosa Motor (AJE-04)')" class="px-3 py-1.5 rounded text-xs font-semibold bg-white dark:bg-slate-800 border hairline-rule hover:border-[#b08d57] transition">
+                  Kasus C: Rp 320 Juta (AJE-04)
+                </button>
+                <button onclick="evaluateDashFinding(580000000, 'Faktur Fiktif FP-8814 PT Gemilang Autoparts (AJE-03)')" class="px-3 py-1.5 rounded text-xs font-bold bg-[#9b2c2c] text-white hover:opacity-90 transition">
+                  Kasus D: Rp 580 Juta (Fraud AJE-03)
+                </button>
+              </div>
+
+              <div class="flex items-center gap-2 pt-1">
+                <label class="text-xs font-semibold shrink-0">Input Nominal Kustom (Rp):</label>
+                <input type="number" id="custom-finding-input" value="580000000" step="5000000" class="px-3 py-1.5 rounded border hairline-rule bg-white dark:bg-slate-900 text-xs font-bold w-full" oninput="evaluateDashFinding(this.value, 'Simulasi Input Kustom Auditor')">
+              </div>
+
+              <div id="dash-finding-result" class="p-4 rounded bg-white dark:bg-slate-900 border-l-4 border-[#9b2c2c] text-xs space-y-1.5">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2 CONTENT: THREE-WAY MATCH & GL RECONCILIATION -->
+        <div id="mod-content-2" class="p-6 hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <!-- GL vs Sub-Ledger Tie-In Anomaly Detector -->
+            <div class="lg:col-span-5 space-y-4">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-[#8a6a35]">PROSEDUR DETAIL TIE-IN (ARENS CH. 16)</span>
+                <h4 class="font-charter text-xl font-bold text-[#14213d] dark:text-white mt-0.5">Rekonsiliasi Buku Besar (#11200) vs Sub-Ledger</h4>
+                <p class="text-xs opacity-85 mt-1">
+                  Pengujian kecocokan saldo Akun Kontrol Piutang Usaha di General Ledger dengan Daftar Umur Piutang (Aged AR Trial Balance) per 31 Desember 2023 mengungkap anomali kritis:
+                </p>
+              </div>
+
+              <div class="p-4 charter-panel space-y-3 text-xs">
+                <div class="flex justify-between items-center p-2.5 rounded bg-white dark:bg-slate-900 border hairline-rule">
+                  <div>
+                    <div class="font-bold">Saldo Buku Besar (General Ledger #11200)</div>
+                    <div class="text-[11px] opacity-70">Neraca Saldo Unaudited per 31/12/2023</div>
+                  </div>
+                  <span class="font-charter text-base font-bold">Rp 14.850.000.000</span>
+                </div>
+
+                <div class="flex justify-between items-center p-2.5 rounded bg-white dark:bg-slate-900 border hairline-rule">
+                  <div>
+                    <div class="font-bold">Total Daftar Umur Piutang (Aged AR Sub-Ledger)</div>
+                    <div class="text-[11px] opacity-70">Penjumlahan Vertikal (Footing) Kartu Debitur</div>
+                  </div>
+                  <span class="font-charter text-base font-bold">Rp 14.270.000.000</span>
+                </div>
+
+                <div class="p-3 rounded bg-[#9b2c2c]/15 border-2 border-[#9b2c2c] flex justify-between items-center">
+                  <div>
+                    <div class="font-extrabold text-[#9b2c2c] dark:text-red-300 uppercase">Selisih Tidak Terjelaskan (Unreconciled Gap)</div>
+                    <div class="text-[11px] mt-0.5">Jurnal manual top-level tanpa rincian kartu debitur!</div>
+                  </div>
+                  <span class="font-charter text-lg font-extrabold text-[#9b2c2c] dark:text-red-300">Rp 580.000.000</span>
+                </div>
+
+                <div class="p-3 rounded bg-[#fff9db] dark:bg-amber-950/40 border border-amber-400 text-[#5c4b12] dark:text-amber-200 text-xs leading-relaxed">
+                  <strong>🔍 Temuan Forensik:</strong> Selisih Rp 580.000.000 persis sama dengan nilai <strong>Faktur FP-2023-8814 (PT Gemilang Autoparts)</strong> yang diposting langsung ke GL pada 31 Des 2023 untuk memanipulasi target penjualan tanpa melalui modul pengiriman gudang.
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Three-Way Match Document Inspector -->
+            <div class="lg:col-span-7 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-widest text-[#8a6a35]">UJI KETERJADIAN (VOUCHING)</span>
+                  <h4 class="font-charter text-xl font-bold text-[#14213d] dark:text-white mt-0.5">Inspeksi Three-Way Matching Sampel Transaksi</h4>
+                </div>
+                <div class="flex gap-1.5">
+                  <button onclick="inspectDashDoc(1)" id="dash-doc-btn-1" class="px-3 py-1.5 rounded text-xs font-bold bg-[#14213d] text-white transition">Sampel 1: FP-8812</button>
+                  <button onclick="inspectDashDoc(2)" id="dash-doc-btn-2" class="px-3 py-1.5 rounded text-xs font-bold bg-[#ece5d4] text-[#14213d] transition">Sampel 2: FP-8814 (Fiktif)</button>
+                  <button onclick="inspectDashDoc(3)" id="dash-doc-btn-3" class="px-3 py-1.5 rounded text-xs font-bold bg-[#ece5d4] text-[#14213d] transition">Sampel 3: FP-8815</button>
+                </div>
+              </div>
+
+              <!-- 3 Document Comparison Cards -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="dash-doc-cards">
+                <!-- Populated by JS -->
+              </div>
+
+              <div id="dash-doc-verdict" class="p-4 rounded charter-panel text-xs">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- TAB 3 CONTENT: CUT-OFF LOGISTICS MAP (PSAK 72) -->
+        <div id="mod-content-3" class="p-6 hidden space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b hairline-rule pb-4">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-[#8a6a35]">PENGUJIAN PISAH BATAS (CUT-OFF) & PSAK 72</span>
+              <h4 class="font-charter text-xl font-bold text-[#14213d] dark:text-white mt-0.5">Peta Logistik Peralihan Pengendalian Barang per 31 Desember 2023</h4>
+            </div>
+            <div class="flex gap-2 flex-wrap">
+              <button onclick="selectDashCutoff(1)" id="dash-cut-btn-1" class="px-3 py-1.5 rounded text-xs font-bold bg-[#14213d] text-white">1. PT Sentosa Motor (FOB Destination)</button>
+              <button onclick="selectDashCutoff(2)" id="dash-cut-btn-2" class="px-3 py-1.5 rounded text-xs font-bold bg-[#ece5d4] text-[#14213d]">2. PT Mitra Kencana (FOB Shipping Point)</button>
+              <button onclick="selectDashCutoff(3)" id="dash-cut-btn-3" class="px-3 py-1.5 rounded text-xs font-bold bg-[#ece5d4] text-[#14213d]">3. PT Bintang Timur (Konsinyasi)</button>
+            </div>
+          </div>
+
+          <!-- Interactive Visual Track -->
+          <div class="p-6 charter-panel relative overflow-hidden">
+            <div class="text-xs font-bold uppercase tracking-wider text-center mb-8 text-[#8a6a35]" id="dash-cut-subtitle">
+              SKENARIO 1: FP-2023-8813 • PT SENTOSA MOTOR • RP 320.000.000 • SYARAT: FOB DESTINATION
+            </div>
+
+            <div class="relative max-w-3xl mx-auto my-6">
+              <!-- Connecting Line -->
+              <div class="absolute top-6 left-[12%] right-[12%] h-1.5 bg-[#d9cfb8] dark:bg-slate-700 rounded"></div>
+              
+              <!-- Animated Truck Indicator -->
+              <div id="dash-cut-truck" class="absolute -top-2 z-20 transition-all duration-500 bg-[#14213d] text-[#f7f4ec] border-2 border-[#b08d57] px-3 py-1.5 rounded-md shadow-lg flex items-center gap-1.5 text-xs font-bold" style="left: 44%;">
+                <span>🚛</span> <span id="dash-truck-label">Transit 31 Des</span>
+              </div>
+
+              <!-- 3 Nodes -->
+              <div class="grid grid-cols-3 text-center relative z-10">
+                <div class="flex flex-col items-center">
+                  <div id="dash-node-1" class="w-12 h-12 rounded-full bg-white dark:bg-slate-800 border-2 border-[#b08d57] flex items-center justify-center font-bold text-sm shadow">
+                    🏭
+                  </div>
+                  <div class="font-bold text-xs mt-2">Gudang PT Cakrawala</div>
+                  <div class="text-[11px] opacity-75" id="dash-node1-date">Keluar: 30 Des 2023</div>
+                </div>
+
+                <div class="flex flex-col items-center">
+                  <div id="dash-node-2" class="w-12 h-12 rounded-full bg-[#9b2c2c] text-white border-2 border-[#b08d57] flex items-center justify-center font-bold text-sm shadow">
+                    🛣️
+                  </div>
+                  <div class="font-bold text-xs mt-2">Titik Tutup Buku</div>
+                  <div class="text-[11px] opacity-75">31 Des 2023 (23:59 WIB)</div>
+                </div>
+
+                <div class="flex flex-col items-center">
+                  <div id="dash-node-3" class="w-12 h-12 rounded-full bg-white dark:bg-slate-800 border-2 border-[#b08d57] flex items-center justify-center font-bold text-sm shadow">
+                    🏢
+                  </div>
+                  <div class="font-bold text-xs mt-2">Gudang Pelanggan</div>
+                  <div class="text-[11px] opacity-75" id="dash-node3-date">Tiba: 04 Jan 2024</div>
+                </div>
+              </div>
+            </div>
+
+            <div id="dash-cut-analysis" class="mt-6 p-4 rounded bg-white dark:bg-slate-900 border-l-4 border-[#9b2c2c] text-xs leading-relaxed">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4 CONTENT: AGING SCHEDULE & RELATED PARTY ANALYSIS -->
+        <div id="mod-content-4" class="p-6 hidden space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-[#8a6a35]">PSAK 71 (ECL) & TRANSAKSI PIHAK BERELASI (SA 550)</span>
+              <h4 class="font-charter text-xl font-bold text-[#14213d] dark:text-white mt-0.5">Matriks Umur Piutang (Aging Schedule) & Evaluasi Cadangan Kerugian</h4>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="setDashAgingPolicy('audit')" id="dash-aging-btn-audit" class="px-3.5 py-1.5 rounded text-xs font-bold bg-[#14213d] text-white transition">
+                🛡️ Standar Audit PSAK 71 (Cadangan Rp 950 Jt)
+              </button>
+              <button onclick="setDashAgingPolicy('client')" id="dash-aging-btn-client" class="px-3.5 py-1.5 rounded text-xs font-bold bg-[#ece5d4] text-[#14213d] transition">
+                ⚠️ Kebijakan Klien Unaudited (Cadangan Rp 297 Jt)
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-[#e3dac4] dark:bg-[#1c2840] text-[#14213d] dark:text-white border-y brass-rule">
+                  <th class="py-2.5 px-3 font-bold">Kelompok Umur Piutang</th>
+                  <th class="py-2.5 px-3 font-bold">Debitur Utama / Keterangan</th>
+                  <th class="py-2.5 px-3 font-bold text-right">Saldo Sub-Ledger</th>
+                  <th class="py-2.5 px-3 font-bold text-center">Tarif ECL Klien</th>
+                  <th class="py-2.5 px-3 font-bold text-center">Tarif ECL Audit</th>
+                  <th class="py-2.5 px-3 font-bold text-right">Cadangan Aktif</th>
+                  <th class="py-2.5 px-3 font-bold text-right">Selisih (Understated)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y hairline-rule" id="dash-aging-tbody">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="p-4 rounded bg-[#9b2c2c]/10 border border-[#9b2c2c] text-xs leading-relaxed flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
+            <div>
+              <strong class="text-[#9b2c2c] dark:text-red-300 uppercase tracking-wider">⚠️ Temuan Pihak Berelasi (SA 550) — PT Sentosa Motor (#C-014):</strong>
+              <p class="mt-1">
+                Dari total piutang PT Sentosa Motor sebesar Rp 1.820.000.000, sejumlah <strong>Rp 950.000.000 telah menunggak &gt;120 hari (macet)</strong>. Manajemen menolak membentuk cadangan karena pemilik PT Sentosa Motor adalah kerabat Komisaris PT Cakrawala. Sesuai SA 550 dan PSAK 71, hubungan istimewa tidak menggugurkan risiko kredit (wajib dibentuk cadangan Rp 510,5 Jt dan diungkapkan dalam CALK).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5 CONTENT: LEARNING PROGRESS, MISCONCEPTIONS & QUICK QUIZ -->
+        <div id="mod-content-5" class="p-6 hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <!-- Left 6 Cols: 4 Audit Misconception Busters & Progress -->
+            <div class="lg:col-span-6 space-y-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-widest text-[#8a6a35]">PEMBONGKAR MISKONSEPSI AUDIT</span>
+                  <h4 class="font-charter text-xl font-bold text-[#14213d] dark:text-white mt-0.5">4 Argumen Keliru Manajemen vs Fakta Standar Audit</h4>
+                </div>
+                <button onclick="switchMainView('book')" class="px-3 py-1.5 rounded bg-[#b08d57] text-[#14213d] text-xs font-bold hover:opacity-90 transition">
+                  📖 Buka Living Book 3D
+                </button>
+              </div>
+
+              <div class="space-y-2.5 text-xs">
+                <details class="p-3 rounded charter-panel cursor-pointer group" open>
+                  <summary class="font-bold text-[#14213d] dark:text-amber-300 flex justify-between items-center">
+                    <span>1. "Penjualan fiktif Rp 580 Jt hanya 1,07% dari omzet Rp 54,2 M, jadi tidak material!"</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded bg-[#9b2c2c] text-white">Bantahan ISA 320 & 240</span>
+                  </summary>
+                  <p class="mt-2 pt-2 border-t hairline-rule opacity-90 leading-relaxed">
+                    <strong>Fakta Audit:</strong> Materialitas diukur terhadap Laba Sebelum Pajak (EBT Rp 3,85 M), bukan sekadar omzet bruto. Rp 580 Jt setara dengan <strong>15,06% dari EBT</strong> (melebihi Tolerable Error Rp 140,1 Jt empat kali lipat) dan melibatkan unsur kecurangan (fraud) yang material secara kualitatif.
+                  </p>
+                </details>
+
+                <details class="p-3 rounded charter-panel cursor-pointer group">
+                  <summary class="font-bold text-[#14213d] dark:text-amber-300 flex justify-between items-center">
+                    <span>2. "Konfirmasi piutang positif sudah cukup untuk menguji asersi Kelengkapan!"</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded bg-[#14213d] text-white">Bantahan SA 505</span>
+                  </summary>
+                  <p class="mt-2 pt-2 border-t hairline-rule opacity-90 leading-relaxed">
+                    <strong>Fakta Audit:</strong> Konfirmasi piutang menguji asersi <strong>Keberadaan (Existence)</strong>, bukan Kelengkapan. Pelanggan tidak akan komplain jika tagihan mereka belum dicatat klien. Untuk menguji Kelengkapan (unrecorded sales seperti PT Mitra Kencana Rp 210 Jt), auditor melakukan <em>tracing</em> dari Surat Jalan ke Jurnal Penjualan.
+                  </p>
+                </details>
+
+                <details class="p-3 rounded charter-panel cursor-pointer group">
+                  <summary class="font-bold text-[#14213d] dark:text-amber-300 flex justify-between items-center">
+                    <span>3. "Barang FOB Destination sudah keluar gudang 30 Des, sah diakui pendapatan 2023!"</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded bg-[#2d5a4a] text-white">Bantahan PSAK 72</span>
+                  </summary>
+                  <p class="mt-2 pt-2 border-t hairline-rule opacity-90 leading-relaxed">
+                    <strong>Fakta Audit:</strong> PSAK 72 mensyaratkan peralihan pengendalian (transfer of control). Pada FOB Destination, pengendalian dan risiko baru beralih saat barang tiba di gudang pembeli (4 Januari 2024).
+                  </p>
+                </details>
+
+                <details class="p-3 rounded charter-panel cursor-pointer group">
+                  <summary class="font-bold text-[#14213d] dark:text-amber-300 flex justify-between items-center">
+                    <span>4. "Debitur milik keluarga Komisaris pasti bayar, tidak perlu cadangan kerugian!"</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded bg-[#8a6a35] text-white">Bantahan SA 550</span>
+                  </summary>
+                  <p class="mt-2 pt-2 border-t hairline-rule opacity-90 leading-relaxed">
+                    <strong>Fakta Audit:</strong> Tunggakan &gt;120 hari sebesar Rp 950 Jt merupakan bukti objektif peningkatan risiko kredit signifikan (SICR). Jaminan lisan keluarga tanpa agunan likuid tidak sah menggugurkan pembentukan ECL PSAK 71.
+                  </p>
+                </details>
+              </div>
+            </div>
+
+            <!-- Right 6 Cols: Interactive Certification Quiz -->
+            <div class="lg:col-span-6 space-y-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-widest text-[#8a6a35]">UJI KOMPETENSI AUDITOR SENTRAL</span>
+                  <h4 class="font-charter text-xl font-bold text-[#14213d] dark:text-white mt-0.5">Kuis Kilat Sertifikasi Kasus PT Cakrawala</h4>
+                </div>
+                <span id="dash-quiz-score" class="px-3 py-1 rounded bg-[#14213d] text-[#b08d57] font-extrabold text-xs">
+                  SKOR: 0 / 100
+                </span>
+              </div>
+
+              <div id="dash-quiz-box" class="p-5 charter-panel space-y-4">
+                <div id="dash-quiz-q" class="font-bold text-sm text-[#14213d] dark:text-white"></div>
+                <div id="dash-quiz-opts" class="space-y-2 text-xs"></div>
+                <div id="dash-quiz-fb" class="hidden p-3 rounded text-xs"></div>
+                <div class="flex justify-between items-center pt-2 border-t hairline-rule text-xs">
+                  <span id="dash-quiz-prog" class="font-semibold opacity-75">Soal 1 dari 5</span>
+                  <button id="dash-quiz-next" onclick="nextDashQuiz()" class="hidden px-3 py-1.5 rounded bg-[#14213d] text-white font-bold">
+                    Soal Berikutnya ➔
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </section>
+
+    </div> <!-- /END VIEW 1: COMMAND CENTER DASHBOARD -->
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: INTERACTIVE 3D LIVING BOOK STAGE (ORIGINAL 3D BOOK)         -->
+    <!-- =================================================================== -->
+    <div id="main-view-book" class="hidden space-y-4">
+      
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-[#ece5d4] dark:bg-[#151e30] p-3 rounded border border-[#b08d57]">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold uppercase px-2.5 py-1 rounded bg-[#14213d] text-[#b08d57]" id="book-ch-badge">BAB 1 DARI 5</span>
+          <span class="text-xs font-semibold">Mode Living Book 3D Interaktif — Seluruh perubahan AJE di buku ini tersinkronisasi otomatis dengan Dashboard!</span>
+        </div>
+        <button onclick="switchMainView('dashboard')" class="px-3 py-1 rounded bg-[#14213d] text-white text-xs font-bold hover:opacity-90 transition">
+          ⬅ Kembali ke Executive Command Center
+        </button>
+      </div>
+
+      <!-- Bookmark Ribbon Tabs -->
+      <div class="flex gap-1.5 overflow-x-auto px-2 pt-1">
+        <button onclick="goToBookChapter(1)" id="book-tab-1" class="px-3.5 py-2 text-xs font-bold rounded-t bg-[#14213d] text-[#f7f4ec] border-t-2 border-[#b08d57] whitespace-nowrap">Bab 1: Materialitas & Orientasi</button>
+        <button onclick="goToBookChapter(2)" id="book-tab-2" class="px-3.5 py-2 text-xs font-semibold rounded-t bg-[#ece5d4] dark:bg-slate-800 text-[#14213d] dark:text-slate-200 whitespace-nowrap">Bab 2: Three-Way Match & Keterjadian</button>
+        <button onclick="goToBookChapter(3)" id="book-tab-3" class="px-3.5 py-2 text-xs font-semibold rounded-t bg-[#ece5d4] dark:bg-slate-800 text-[#14213d] dark:text-slate-200 whitespace-nowrap">Bab 3: Pisah Batas & PSAK 72</button>
+        <button onclick="goToBookChapter(4)" id="book-tab-4" class="px-3.5 py-2 text-xs font-semibold rounded-t bg-[#ece5d4] dark:bg-slate-800 text-[#14213d] dark:text-slate-200 whitespace-nowrap">Bab 4: Penilaian Cadangan & GL</button>
+        <button onclick="goToBookChapter(5)" id="book-tab-5" class="px-3.5 py-2 text-xs font-semibold rounded-t bg-[#ece5d4] dark:bg-slate-800 text-[#14213d] dark:text-slate-200 whitespace-nowrap">Bab 5: KKP AJE & Opini Audit</button>
+      </div>
+
+      <!-- 3D Book Container -->
+      <div class="book-stage-wrapper">
+        <div class="book-frame">
+          <div class="book-spread">
+            <div class="book-spine"></div>
+
+            <!-- Left Page (Dynamic per Book Chapter) -->
+            <div id="book-page-left" class="p-6 sm:p-8 border-b lg:border-b-0 lg:border-r hairline-rule space-y-4">
+              <!-- Populated dynamically -->
+            </div>
+
+            <!-- Right Page (Dynamic 3D Pop-Up Lab per Book Chapter) -->
+            <div id="book-page-right" class="p-6 sm:p-8 bg-[#fffdf8] dark:bg-[#151e30] space-y-4">
+              <!-- Populated dynamically -->
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Book Footer Navigation -->
+        <div class="max-w-[1200px] mx-auto mt-4 flex justify-between items-center text-[#f7f4ec] text-xs">
+          <button id="book-prev-btn" onclick="stepBookChapter(-1)" class="px-4 py-2 rounded bg-[#ece5d4] text-[#14213d] font-bold disabled:opacity-40">
+            ◀ Halaman Sebelumnya
+          </button>
+          <span class="font-serif italic opacity-80 hidden sm:inline">Gunakan tombol panah kiri/kanan keyboard untuk membalik halaman buku</span>
+          <button id="book-next-btn" onclick="stepBookChapter(1)" class="px-4 py-2 rounded bg-[#b08d57] text-[#14213d] font-bold disabled:opacity-40">
+            Halaman Selanjutnya ▶
+          </button>
+        </div>
+      </div>
+
+    </div> <!-- /END VIEW 2: 3D LIVING BOOK -->
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="border-t hairline-rule py-4 px-4 text-center text-xs opacity-75 mt-8">
+    <div class="max-w-[1440px] mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+      <div><strong>KAP Tanuwidjaja & Rekan</strong> • Kertas Kerja Pemeriksaan Siklus Penjualan & Penagihan (KKP-ENG-2023-SALES)</div>
+      <div>Referensi Standar: Arens Ch. 14 & 16 • PSAK 71 & 72 • SA 240, 320, 505, 550, 700, 705</div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC & INTERACTIVE ENGINE                                -->
+  <!-- ===================================================================== -->
+  <script>
+    // Global State
+    const ajeState = {
+      1: true, // AJE-01 & 01B: Konsinyasi PT Bintang Timur (-200M Sales, -200M AR, +140M Inv, -140M COGS -> -60M EBT)
+      2: true, // AJE-02: Kas Transit (-650M AR, +650M Cash -> 0 EBT)
+      3: true, // AJE-03: Faktur Fiktif FP-8814 PT Gemilang (-580M Sales, -580M AR -> -580M EBT)
+      4: true, // AJE-04: Cut-off FOB Dest PT Sentosa (-320M Sales, -320M AR -> -320M EBT)
+      5: true, // AJE-05: Unrecorded Sales FOB Ship PT Mitra (+210M Sales, +210M AR -> +210M EBT)
+      6: true  // AJE-06: Cadangan Kerugian ECL (+653M ECL, -653M EBT)
+    };
+
+    let currentMainView = 'dashboard';
+    let currentModuleTab = 1;
+    let currentBookChapter = 1;
+    let soundEnabled = true;
+    let isDarkMode = false;
+    let isTeacherMode = false;
+    let audioCtx = null;
+
+    // Web Audio Synthesizer
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playSound(type) {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const t = audioCtx.currentTime;
+        if (type === 'click' || type === 'flap') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(420, t);
+          osc.frequency.exponentialRampToValueAtTime(190, t + 0.07);
+          gain.gain.setValueAtTime(0.15, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.07);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(t);
+          osc.stop(t + 0.07);
+        } else if (type === 'stamp') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(150, t);
+          osc.frequency.exponentialRampToValueAtTime(48, t + 0.12);
+          gain.gain.setValueAtTime(0.35, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(t);
+          osc.stop(t + 0.12);
+        } else if (type === 'success') {
+          [523.25, 659.25, 783.99].forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+            gain.gain.setValueAtTime(0.12, t + idx * 0.06);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + idx * 0.06 + 0.2);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(t + idx * 0.06);
+            osc.stop(t + idx * 0.06 + 0.2);
+          });
+        }
+      } catch (e) {}
+    }
+
+    // Format IDR Currency Helper
+    function formatRp(num) {
+      const prefix = num < 0 ? '-Rp ' : 'Rp ';
+      return prefix + Math.abs(Math.round(num)).toLocaleString('id-ID');
+    }
+
+    // Toggle Audio, Theme, Teacher Mode
+    function toggleAudio() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('audio-icon').textContent = soundEnabled ? '🔊' : '🔇';
+      if (soundEnabled) playSound('click');
+    }
+
+    function toggleTheme() {
+      isDarkMode = !isDarkMode;
+      if (isDarkMode) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        document.getElementById('theme-text').textContent = 'Mode Forensik';
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+        document.getElementById('theme-text').textContent = 'Mode Kertas';
+      }
+      playSound('click');
+    }
+
+    function toggleTeacherMode() {
+      isTeacherMode = !isTeacherMode;
+      document.body.classList.toggle('mode-teacher', isTeacherMode);
+      document.getElementById('teacher-text').textContent = isTeacherMode ? 'Mode Guru: ON' : 'Mode Guru: Off';
+      playSound('click');
+    }
+
+    // Main View Switcher (Dashboard vs 3D Book)
+    function switchMainView(view) {
+      currentMainView = view;
+      const dashEl = document.getElementById('main-view-dashboard');
+      const bookEl = document.getElementById('main-view-book');
+      const btnDash = document.getElementById('view-btn-dashboard');
+      const btnBook = document.getElementById('view-btn-book');
+
+      if (view === 'dashboard') {
+        dashEl.classList.remove('hidden');
+        bookEl.classList.add('hidden');
+        btnDash.className = 'px-3 py-1.5 rounded text-xs font-bold transition-all bg-[#b08d57] text-[#14213d] flex items-center gap-1.5';
+        btnBook.className = 'px-3 py-1.5 rounded text-xs font-bold transition-all text-[#f7f4ec] hover:text-[#b08d57] flex items-center gap-1.5';
+      } else {
+        dashEl.classList.add('hidden');
+        bookEl.classList.remove('hidden');
+        btnBook.className = 'px-3 py-1.5 rounded text-xs font-bold transition-all bg-[#b08d57] text-[#14213d] flex items-center gap-1.5';
+        btnDash.className = 'px-3 py-1.5 rounded text-xs font-bold transition-all text-[#f7f4ec] hover:text-[#b08d57] flex items-center gap-1.5';
+        renderBookChapter(currentBookChapter);
+      }
+      playSound('flap');
+    }
+
+    // =====================================================================
+    // CORE AJE ENGINE: SYNCHRONIZES ALL KPIs, CHARTS, OPINION & 3D BOOK
+    // =====================================================================
+    function syncAjeState(id, isChecked) {
+      ajeState[id] = isChecked;
+      const dashToggle = document.getElementById(`toggle-aje-${id}`);
+      if (dashToggle && dashToggle.checked !== isChecked) dashToggle.checked = isChecked;
+      const bookToggle = document.getElementById(`book-aje-${id}`);
+      if (bookToggle && bookToggle.checked !== isChecked) bookToggle.checked = isChecked;
+      playSound('click');
+      recalculateAllMetrics();
+    }
+
+    function setAllAje(state) {
+      for (let i = 1; i <= 6; i++) {
+        ajeState[i] = state;
+        const el = document.getElementById(`toggle-aje-${i}`);
+        if (el) el.checked = state;
+        const bel = document.getElementById(`book-aje-${i}`);
+        if (bel) bel.checked = state;
+      }
+      playSound('stamp');
+      recalculateAllMetrics();
+    }
+
+    function recalculateAllMetrics() {
+      // Unaudited baselines
+      const unSales = 54200000000;
+      const unEbt   = 3850000000;
+      const unAr    = 14850000000;
+      const unEcl   = 297000000;
+
+      // Calculate active adjustments
+      let dSales = 0;
+      let dEbt   = 0;
+      let dAr    = 0;
+      let dEcl   = 0;
+
+      if (ajeState[1]) { dSales -= 200000000; dAr -= 200000000; dEbt -= 60000000; }
+      if (ajeState[2]) { dAr -= 650000000; }
+      if (ajeState[3]) { dSales -= 580000000; dAr -= 580000000; dEbt -= 580000000; }
+      if (ajeState[4]) { dSales -= 320000000; dAr -= 320000000; dEbt -= 320000000; }
+      if (ajeState[5]) { dSales += 210000000; dAr += 210000000; dEbt += 210000000; }
+      if (ajeState[6]) { dEcl += 653000000; dEbt -= 653000000; }
+
+      const audSales = unSales + dSales;
+      const audEbt   = unEbt + dEbt;
+      const audAr    = unAr + dAr;
+      const audEcl   = unEcl + dEcl;
+
+      // Unadjusted Misstatement remaining on EBT (compared to full audit truth of Rp 2.447.000.000)
+      const trueAuditedEbt = 2447000000;
+      const unadjustedEbtGap = audEbt - trueAuditedEbt;
+      const approvedCount = Object.values(ajeState).filter(Boolean).length;
+
+      // Update 4 KPI Cards
+      document.getElementById('kpi-sales-audited').textContent = formatRp(audSales);
+      const salesPct = ((dSales / unSales) * 100).toFixed(2).replace('.', ',');
+      document.getElementById('kpi-sales-delta').textContent = `${formatRp(dSales)} (${salesPct}%)`;
+
+      document.getElementById('kpi-ebt-audited').textContent = formatRp(audEbt);
+      const ebtPct = ((dEbt / unEbt) * 100).toFixed(2).replace('.', ',');
+      document.getElementById('kpi-ebt-delta').textContent = `${formatRp(dEbt)} (${ebtPct}%)`;
+
+      document.getElementById('kpi-ar-audited').textContent = formatRp(audAr);
+      const arPct = ((dAr / unAr) * 100).toFixed(2).replace('.', ',');
+      document.getElementById('kpi-ar-delta').textContent = `${formatRp(dAr)} (${arPct}%)`;
+
+      document.getElementById('kpi-ecl-audited').textContent = formatRp(audEcl);
+      const eclPct = ((dEcl / unEcl) * 100).toFixed(1).replace('.', ',');
+      document.getElementById('kpi-ecl-delta').textContent = `+${formatRp(dEcl)} (+${eclPct}%)`;
+
+      // Update Visual Comparison Chart Bars
+      const sRatio = ((audSales / unSales) * 100).toFixed(1);
+      document.getElementById('chart-label-sales').textContent = `Audited: Rp ${(audSales/1e9).toFixed(2).replace('.',',')} M / Unaudited: Rp 54,20 M`;
+      document.getElementById('chart-bar-sales').style.width = `${sRatio}%`;
+      document.getElementById('chart-bar-sales').textContent = `${sRatio.replace('.',',')}%`;
+
+      const arRatio = ((audAr / unAr) * 100).toFixed(1);
+      document.getElementById('chart-label-ar').textContent = `Audited: Rp ${(audAr/1e9).toFixed(2).replace('.',',')} M / Unaudited: Rp 14,85 M`;
+      document.getElementById('chart-bar-ar').style.width = `${arRatio}%`;
+      document.getElementById('chart-bar-ar').textContent = `${arRatio.replace('.',',')}%`;
+
+      const ebtRatio = ((audEbt / unEbt) * 100).toFixed(1);
+      document.getElementById('chart-label-ebt').textContent = `Audited: Rp ${(audEbt/1e9).toFixed(3).replace('.',',')} M / Unaudited: Rp 3,850 M`;
+      document.getElementById('chart-bar-ebt').style.width = `${Math.max(15, ebtRatio)}%`;
+      document.getElementById('chart-bar-ebt').textContent = `${ebtRatio.replace('.',',')}%`;
+
+      const eclRatio = ((audEcl / 950000000) * 100).toFixed(0);
+      document.getElementById('chart-label-ecl').textContent = `Audited: Rp ${(audEcl/1e6).toFixed(0)} Jt / Target Audit: Rp 950 Jt`;
+      document.getElementById('chart-bar-ecl').style.width = `${Math.max(32, eclRatio)}%`;
+      document.getElementById('chart-bar-ecl').textContent = `Audited: Rp ${(audEcl/1e6).toFixed(0)} Jt (${eclRatio}%)`;
+
+      // Update NRV Box
+      const nrvNet = audAr - audEcl;
+      document.getElementById('nrv-gross').textContent = `Rp ${(audAr/1e6).toLocaleString('id-ID')} Jt`;
+      document.getElementById('nrv-ecl').textContent = `(Rp ${(audEcl/1e6).toLocaleString('id-ID')} Jt)`;
+      document.getElementById('nrv-net').textContent = `Rp ${(nrvNet/1e6).toLocaleString('id-ID')} Jt`;
+
+      // Update Dynamic Opinion Status Banner
+      const banner = document.getElementById('opinion-banner');
+      const iconBox = document.getElementById('opinion-icon-box');
+      const stdPill = document.getElementById('opinion-standard-pill');
+      const statusTag = document.getElementById('opinion-status-tag');
+      const headline = document.getElementById('opinion-headline');
+      const subtext = document.getElementById('opinion-subtext');
+      const unadjPill = document.getElementById('unadjusted-ebt-pill');
+
+      const unadjPct = ((Math.abs(unadjustedEbtGap) / unEbt) * 100).toFixed(1).replace('.', ',');
+      unadjPill.textContent = `${formatRp(unadjustedEbtGap)} (${unadjPct}% EBT)`;
+
+      if (approvedCount === 6) {
+        banner.className = 'mb-5 p-4 rounded-md border-2 transition-all duration-300 flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-[#2d5a4a]/10 border-[#2d5a4a]';
+        iconBox.className = 'w-12 h-12 rounded-md bg-[#2d5a4a] text-white flex items-center justify-center text-2xl font-bold shrink-0 shadow';
+        iconBox.textContent = '✓';
+        stdPill.textContent = 'SA 700 & SA 706';
+        statusTag.textContent = '6 DARI 6 USULAN AJE DISETUJUI MANAJEMEN';
+        statusTag.className = 'text-xs font-bold uppercase tracking-wider text-[#2d5a4a] dark:text-emerald-400';
+        headline.textContent = 'OPINI TANPA MODIFIKASIAN (UNMODIFIED OPINION) — DENGAN PENEKANAN SUATU HAL';
+        subtext.textContent = 'Laporan keuangan menyajikan secara wajar posisi keuangan PT Cakrawala Prima Perkasa per 31 Des 2023. Disertai Paragraf Penekanan Suatu Hal (Emphasis of Matter) atas pengungkapan transaksi pihak berelasi PT Sentosa Motor (SA 550).';
+        unadjPill.className = 'text-base sm:text-lg font-extrabold text-[#2d5a4a] dark:text-emerald-400';
+      } else if (Math.abs(unadjustedEbtGap) <= 200200000 && ajeState[3] && ajeState[6]) {
+        banner.className = 'mb-5 p-4 rounded-md border-2 transition-all duration-300 flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-amber-500/15 border-amber-600';
+        iconBox.className = 'w-12 h-12 rounded-md bg-amber-600 text-white flex items-center justify-center text-2xl font-bold shrink-0 shadow';
+        iconBox.textContent = '!';
+        stdPill.textContent = 'SA 705 (MODIFIKASI)';
+        statusTag.textContent = `${approvedCount} DARI 6 AJE DISETUJUI • SALAH SAJI MATERIAL TERBATAS`;
+        statusTag.className = 'text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300';
+        headline.textContent = 'OPINI WAJAR DENGAN PENGECUALIAN (QUALIFIED OPINION — EXCEPT FOR)';
+        subtext.textContent = 'Terdapat salah saji yang belum dikoreksi pada akun terkait namun dampaknya tidak bersifat pervasif terhadap keseluruhan laporan keuangan (Faktur fiktif & ECL telah dikoreksi).';
+        unadjPill.className = 'text-base sm:text-lg font-extrabold text-amber-700 dark:text-amber-300';
+      } else {
+        banner.className = 'mb-5 p-4 rounded-md border-2 transition-all duration-300 flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-[#9b2c2c]/15 border-[#9b2c2c]';
+        iconBox.className = 'w-12 h-12 rounded-md bg-[#9b2c2c] text-white flex items-center justify-center text-2xl font-bold shrink-0 shadow';
+        iconBox.textContent = '✕';
+        stdPill.textContent = 'SA 705 (ADVERSE)';
+        statusTag.textContent = `HANYA ${approvedCount} DARI 6 AJE DISETUJUI • PELANGGARAN MATERIAL & PERVASIF!`;
+        statusTag.className = 'text-xs font-bold uppercase tracking-wider text-[#9b2c2c] dark:text-red-400';
+        headline.textContent = 'OPINI TIDAK WAJAR (ADVERSE OPINION) — SALAH SAJI MATERIAL & PERVASIF';
+        subtext.textContent = `Manajemen menolak koreksi audit krusial sehingga salah saji belum dikoreksi mencapai ${formatRp(Math.abs(unadjustedEbtGap))} (${unadjPct}% dari EBT), melampaui Planning Materiality (Rp 200,2 Jt) secara pervasif.`;
+        unadjPill.className = 'text-base sm:text-lg font-extrabold text-[#9b2c2c] dark:text-red-400';
+      }
+    }
+
+    // =====================================================================
+    // MODULE TABS NAVIGATION (TAB 1 TO TAB 5)
+    // =====================================================================
+    function switchModuleTab(tabNum) {
+      currentModuleTab = tabNum;
+      for (let i = 1; i <= 5; i++) {
+        const tabBtn = document.getElementById(`mod-tab-${i}`);
+        const content = document.getElementById(`mod-content-${i}`);
+        if (i === tabNum) {
+          content.classList.remove('hidden');
+          tabBtn.className = 'px-4 py-2.5 text-xs font-bold rounded-t-md border-t-2 border-x border-[#b08d57] bg-[#fffdf8] dark:bg-[#0d131f] text-[#14213d] dark:text-amber-300 whitespace-nowrap transition';
+        } else {
+          content.classList.add('hidden');
+          tabBtn.className = 'px-4 py-2.5 text-xs font-semibold rounded-t-md border-t-2 border-transparent hover:bg-white/50 dark:hover:bg-white/5 whitespace-nowrap transition';
+        }
+      }
+      playSound('flap');
+    }
+
+    // =====================================================================
+    // TAB 1: MATERIALITY CALCULATOR & FINDING EVALUATOR
+    // =====================================================================
+    function updateDashMateriality() {
+      const ebt = parseFloat(document.getElementById('dash-ebt-slider').value);
+      const pm  = ebt * 0.052;
+      const te  = pm * 0.70;
+      const sum = pm * 0.05;
+
+      document.getElementById('dash-ebt-display').textContent = formatRp(ebt);
+      document.getElementById('dash-pm-val').textContent  = `Rp ${(pm / 1e6).toFixed(1).replace('.', ',')} Jt`;
+      document.getElementById('dash-te-val').textContent  = `Rp ${(te / 1e6).toFixed(1).replace('.', ',')} Jt`;
+      document.getElementById('dash-sum-val').textContent = `Rp ${(sum / 1e6).toFixed(1).replace('.', ',')} Jt`;
+
+      const currentFinding = parseFloat(document.getElementById('custom-finding-input').value) || 0;
+      evaluateDashFinding(currentFinding, 'Simulasi Evaluasi Terhadap Ambang Batas Aktif', true);
+    }
+
+    function resetEbtDefault() {
+      document.getElementById('dash-ebt-slider').value = 3850000000;
+      updateDashMateriality();
+      playSound('click');
+    }
+
+    function evaluateDashFinding(amount, labelName, silent = false) {
+      const val = parseFloat(amount) || 0;
+      document.getElementById('custom-finding-input').value = val;
+
+      const ebt = parseFloat(document.getElementById('dash-ebt-slider').value);
+      const pm  = ebt * 0.052;
+      const te  = pm * 0.70;
+      const sum = pm * 0.05;
+      const box = document.getElementById('dash-finding-result');
+      const pctOfEbt = ((val / ebt) * 100).toFixed(2).replace('.', ',');
+
+      if (!silent) playSound('click');
+
+      if (val <= sum) {
+        box.className = 'p-4 rounded bg-white dark:bg-slate-900 border-l-4 border-[#2d5a4a] text-xs space-y-1.5';
+        box.innerHTML = `
+          <div class="font-extrabold text-[#2d5a4a] dark:text-emerald-400 uppercase">KLASIFIKASI: CLEARLY TRIVIAL / SEPELE (≤ Rp ${(sum/1e6).toFixed(1)} Jt)</div>
+          <div class="font-semibold">${labelName}: ${formatRp(val)} (${pctOfEbt}% dari EBT)</div>
+          <p class="opacity-85">Temuan berada di bawah ambang batas Clearly Trivial (5% PM). Auditor tidak perlu mengakumulasikan temuan ini ke dalam Summary of Unadjusted Misstatements (SUM).</p>
+        `;
+      } else if (val <= te) {
+        box.className = 'p-4 rounded bg-white dark:bg-slate-900 border-l-4 border-[#b08d57] text-xs space-y-1.5';
+        box.innerHTML = `
+          <div class="font-extrabold text-[#8a6a35] dark:text-amber-300 uppercase">KLASIFIKASI: WAJIB MASUK JADWAL SUM (&gt; Rp ${(sum/1e6).toFixed(1)} Jt s.d. ≤ Rp ${(te/1e6).toFixed(1)} Jt)</div>
+          <div class="font-semibold">${labelName}: ${formatRp(val)} (${pctOfEbt}% dari EBT)</div>
+          <p class="opacity-85">Secara individual belum melampaui Tolerable Error (TE), namun wajib dicatat dalam Kertas Kerja Ikhtisar Salah Saji (SUM Schedule) untuk dievaluasi dampak agregatnya.</p>
+        `;
+      } else {
+        box.className = 'p-4 rounded bg-white dark:bg-slate-900 border-l-4 border-[#9b2c2c] text-xs space-y-1.5';
+        box.innerHTML = `
+          <div class="font-extrabold text-[#9b2c2c] dark:text-red-400 uppercase">KLASIFIKASI: SALAH SAJI MATERIAL — WAJIB USULAN AJE (&gt; TE Rp ${(te/1e6).toFixed(1)} Jt)</div>
+          <div class="font-semibold">${labelName}: ${formatRp(val)} (${pctOfEbt}% dari EBT)</div>
+          <p class="opacity-85">Melampaui Performance Materiality / Tolerable Error! Auditor <strong>WAJIB menerbitkan Proposed AJE</strong> dan memperluas sampel pengujian substantif. Jika manajemen menolak koreksi di atas Planning Materiality (Rp ${(pm/1e6).toFixed(1)} Jt), opini audit wajib dimodifikasi.</p>
+        `;
+      }
+    }
+
+    // =====================================================================
+    // TAB 2: THREE-WAY MATCHING INSPECTOR
+    // =====================================================================
+    function inspectDashDoc(sampleId) {
+      for (let i = 1; i <= 3; i++) {
+        const btn = document.getElementById(`dash-doc-btn-${i}`);
+        btn.className = (i === sampleId)
+          ? 'px-3 py-1.5 rounded text-xs font-bold bg-[#14213d] text-white transition'
+          : 'px-3 py-1.5 rounded text-xs font-bold bg-[#ece5d4] text-[#14213d] transition';
+      }
+
+      const cardsContainer = document.getElementById('dash-doc-cards');
+      const verdictContainer = document.getElementById('dash-doc-verdict');
+      playSound('stamp');
+
+      if (sampleId === 1) {
+        cardsContainer.innerHTML = `
+          <div class="p-3.5 rounded bg-white dark:bg-slate-900 border-2 border-[#2d5a4a] text-xs space-y-1">
+            <div class="font-bold text-[#2d5a4a] uppercase">1. Customer PO</div>
+            <div class="font-semibold">PO-2023-410 (PT Astra Mandiri)</div>
+            <div class="opacity-75">Otorisasi Kredit: Disetujui<br>Nilai: Rp 450.000.000</div>
+          </div>
+          <div class="p-3.5 rounded bg-white dark:bg-slate-900 border-2 border-[#2d5a4a] text-xs space-y-1">
+            <div class="font-bold text-[#2d5a4a] uppercase">2. Surat Jalan (DO)</div>
+            <div class="font-semibold">SJ-2023-7450 (28 Des 2023)</div>
+            <div class="opacity-75">Tanda Tangan Kurir & Resi: Sah<br>Kuantitas: 100% Sesuai PO</div>
+          </div>
+          <div class="p-3.5 rounded bg-white dark:bg-slate-900 border-2 border-[#2d5a4a] text-xs space-y-1">
+            <div class="font-bold text-[#2d5a4a] uppercase">3. Faktur Penjualan</div>
+            <div class="font-semibold">FP-2023-8812 (28 Des 2023)</div>
+            <div class="opacity-75">Sub-Ledger & GL: Terposting<br>Total: Rp 450.000.000</div>
+          </div>
+        `;
+        verdictContainer.innerHTML = `
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded bg-[#2d5a4a] text-white font-extrabold stamp-badge">✓ THREE-WAY MATCH VALID (ASERSI KETERJADIAN TERPENUHI)</span>
+            <span class="font-semibold text-[#2d5a4a]">Status: Tidak Ada Salah Saji</span>
+          </div>
+          <p class="mt-2 opacity-85">Ketiga dokumen pendukung (PO, Surat Jalan, Faktur) saling mengunci sempurna. Pendapatan sebesar Rp 450.000.000 sah diakui pada Tahun Buku 2023.</p>
+        `;
+      } else if (sampleId === 2) {
+        cardsContainer.innerHTML = `
+          <div class="p-3.5 rounded bg-[#9b2c2c]/10 border-2 border-[#9b2c2c] text-xs space-y-1">
+            <div class="font-bold text-[#9b2c2c] uppercase">1. Customer PO</div>
+            <div class="font-semibold text-[#9b2c2c]">NIHIL / TIDAK DITEMUKAN</div>
+            <div class="opacity-85">Balasan Konfirmasi Positif: PT Gemilang Autoparts membantah pernah memesan!</div>
+          </div>
+          <div class="p-3.5 rounded bg-[#9b2c2c]/10 border-2 border-[#9b2c2c] text-xs space-y-1">
+            <div class="font-bold text-[#9b2c2c] uppercase">2. Surat Jalan (DO)</div>
+            <div class="font-semibold text-[#9b2c2c]">SURAT JALAN KOSONG (BLANK)</div>
+            <div class="opacity-85">Tim Stock Opname menemukan barang fisik masih menumpuk di gudang klien!</div>
+          </div>
+          <div class="p-3.5 rounded bg-white dark:bg-slate-900 border-2 border-[#9b2c2c] text-xs space-y-1">
+            <div class="font-bold text-[#9b2c2c] uppercase">3. Faktur Penjualan</div>
+            <div class="font-semibold">FP-2023-8814 (31 Des 2023)</div>
+            <div class="opacity-85">Diposting manual ke GL #11200 tanpa Sub-Ledger: <strong>Rp 580.000.000</strong></div>
+          </div>
+        `;
+        verdictContainer.innerHTML = `
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded bg-[#9b2c2c] text-white font-extrabold stamp-badge">⚠️ FRAUD TERDETEKSI — FAKTUR FIKTIF (ISA 240 / SA 240)</span>
+            <span class="font-bold text-[#9b2c2c]">Tindakan: Wajib Usulan AJE-03 (-Rp 580.000.000)</span>
+          </div>
+          <p class="mt-2 opacity-90">Pelanggaran berat Asersi Keterjadian (Occurrence). Faktur diterbitkan secara fiktif pada hari terakhir tutup buku untuk menggelembungkan laba. Menjelaskan selisih rekonsiliasi GL vs Sub-Ledger sebesar Rp 580 Juta.</p>
+        `;
+      } else {
+        cardsContainer.innerHTML = `
+          <div class="p-3.5 rounded bg-amber-500/10 border-2 border-amber-600 text-xs space-y-1">
+            <div class="font-bold text-amber-700 dark:text-amber-300 uppercase">1. Customer PO</div>
+            <div class="font-semibold text-amber-700 dark:text-amber-300">TANPA PO TERTULIS</div>
+            <div class="opacity-85">Pesanan hanya via telepon ke Manajer Sales tanpa otorisasi kredit formal.</div>
+          </div>
+          <div class="p-3.5 rounded bg-white dark:bg-slate-900 border-2 border-[#2d5a4a] text-xs space-y-1">
+            <div class="font-bold text-[#2d5a4a] uppercase">2. Surat Jalan (DO)</div>
+            <div class="font-semibold">SJ-2023-7452 (31 Des 2023)</div>
+            <div class="opacity-75">Terkirim via Ekspedisi Mandiri<br>Diterima pelanggan dengan sah.</div>
+          </div>
+          <div class="p-3.5 rounded bg-white dark:bg-slate-900 border-2 border-[#2d5a4a] text-xs space-y-1">
+            <div class="font-bold text-[#2d5a4a] uppercase">3. Faktur Penjualan</div>
+            <div class="font-semibold">FP-2023-8815 (PT Wahana Niaga)</div>
+            <div class="opacity-75">Nilai Faktur: Rp 275.000.000<br>Konfirmasi Piutang: Cocok.</div>
+          </div>
+        `;
+        verdictContainer.innerHTML = `
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded bg-amber-600 text-white font-extrabold stamp-badge">⚠️ DEFISIENSI PENGENDALIAN INTERNAL (MANAGEMENT LETTER)</span>
+            <span class="font-semibold text-amber-700 dark:text-amber-300">Substansi Penjualan Sah (Tidak Perlu AJE)</span>
+          </div>
+          <p class="mt-2 opacity-85">Secara substantif barang benar-benar dikirim dan diakui pembeli, namun ketiadaan PO tertulis dan otorisasi kredit wajib dilaporkan dalam <em>Management Letter</em> (SA 265).</p>
+        `;
+      }
+    }
+
+    // =====================================================================
+    // TAB 3: CUT-OFF LOGISTICS VISUALIZER (PSAK 72)
+    // =====================================================================
+    function selectDashCutoff(scenId) {
+      for (let i = 1; i <= 3; i++) {
+        const btn = document.getElementById(`dash-cut-btn-${i}`);
+        btn.className = (i === scenId)
+          ? 'px-3 py-1.5 rounded text-xs font-bold bg-[#14213d] text-white'
+          : 'px-3 py-1.5 rounded text-xs font-bold bg-[#ece5d4] text-[#14213d]';
+      }
+
+      const subtitle = document.getElementById('dash-cut-subtitle');
+      const truck = document.getElementById('dash-cut-truck');
+      const truckLbl = document.getElementById('dash-truck-label');
+      const n1Date = document.getElementById('dash-node1-date');
+      const n3Date = document.getElementById('dash-node3-date');
+      const analysis = document.getElementById('dash-cut-analysis');
+
+      playSound('flap');
+
+      if (scenId === 1) {
+        subtitle.textContent = 'SKENARIO 1: FP-2023-8813 • PT SENTOSA MOTOR • RP 320.000.000 • SYARAT: FOB DESTINATION';
+        truck.style.left = '44%';
+        truckLbl.textContent = 'Dalam Perjalanan (31 Des)';
+        n1Date.textContent = 'Keluar Gudang: 30 Des 2023';
+        n3Date.textContent = 'Tiba di Pembeli: 04 Jan 2024';
+        analysis.className = 'mt-6 p-4 rounded bg-white dark:bg-slate-900 border-l-4 border-[#9b2c2c] text-xs leading-relaxed';
+        analysis.innerHTML = `
+          <div class="font-extrabold text-[#9b2c2c] dark:text-red-400 uppercase">KESIMPULAN AUDIT: OVERSTATED SALES TAHUN 2023 (WAJIB AJE-04)</div>
+          <p class="mt-1">Karena kontrak menggunakan syarat <strong>FOB Destination</strong>, titik peralihan risiko dan pengendalian (PSAK 72) baru terjadi ketika barang tiba di gudang PT Sentosa Motor pada <strong>04 Januari 2024</strong>. Pencatatan penjualan pada 30 Desember 2023 harus dibatalkan melalui <strong>AJE-04: [Dr] Penjualan Rp 320 Jt | [Cr] Piutang Usaha Rp 320 Jt</strong>.</p>
+        `;
+      } else if (scenId === 2) {
+        subtitle.textContent = 'SKENARIO 2: SJ-2023-7453 • PT MITRA KENCANA • RP 210.000.000 • SYARAT: FOB SHIPPING POINT';
+        truck.style.left = '78%';
+        truckLbl.textContent = 'Hak Beralih 30 Des!';
+        n1Date.textContent = 'Diserahkan ke Kurir: 30 Des 2023';
+        n3Date.textContent = 'Baru Difakturkan: 02 Jan 2024';
+        analysis.className = 'mt-6 p-4 rounded bg-white dark:bg-slate-900 border-l-4 border-[#2d5a4a] text-xs leading-relaxed';
+        analysis.innerHTML = `
+          <div class="font-extrabold text-[#2d5a4a] dark:text-emerald-400 uppercase">KESIMPULAN AUDIT: UNRECORDED SALES TAHUN 2023 (WAJIB AJE-05)</div>
+          <p class="mt-1">Dengan syarat <strong>FOB Shipping Point</strong>, pengendalian atas barang telah beralih kepada PT Mitra Kencana sejak barang keluar gudang pada <strong>30 Desember 2023</strong>. Keterlambatan bagian penagihan menerbitkan faktur pada 2 Januari 2024 menyebabkan pendapatan 2023 kurang catat. Wajib diakui melalui <strong>AJE-05: [Dr] Piutang Usaha Rp 210 Jt | [Cr] Penjualan Rp 210 Jt</strong>.</p>
+        `;
+      } else {
+        subtitle.textContent = 'SKENARIO 3: PENGIRIMAN KONSINYASI • PT BINTANG TIMUR • RP 200.000.000 (HPP RP 140.000.000)';
+        truck.style.left = '12%';
+        truckLbl.textContent = 'Titipan Agen (Belum Laku)';
+        n1Date.textContent = 'Dikirim ke Agen: Des 2023';
+        n3Date.textContent = 'Belum Terjual s.d. 31 Des 2023';
+        analysis.className = 'mt-6 p-4 rounded bg-white dark:bg-slate-900 border-l-4 border-[#9b2c2c] text-xs leading-relaxed';
+        analysis.innerHTML = `
+          <div class="font-extrabold text-[#9b2c2c] dark:text-red-400 uppercase">KESIMPULAN AUDIT: PENDAPATAN KONSINYASI FIKTIF (WAJIB AJE-01 & AJE-01B)</div>
+          <p class="mt-1">Sesuai <strong>PSAK 72</strong>, pengiriman barang konsinyasi tidak mengalihkan pengendalian kepada agen (PT Bintang Timur). Karena hingga 31 Desember 2023 barang belum terjual ke konsumen akhir, pengakuan penjualan Rp 200 Jt wajib dibatalkan (<strong>AJE-01</strong>) dan persediaan senilai HPP Rp 140 Jt wajib dipulihkan ke neraca (<strong>AJE-01B</strong>).</p>
+        `;
+      }
+    }
+
+    // =====================================================================
+    // TAB 4: AGING SCHEDULE & RELATED PARTY MATRIX
+    // =====================================================================
+    const agingBuckets = [
+      { bucket: '0 – 30 Hari (Lancar)', debtor: 'Debitur Reguler (PT Astra Mandiri, dll.)', balance: 5820000000, clientRate: '1,0%', auditRate: '1,0%', clientAmt: 58200000, auditAmt: 58200000 },
+      { bucket: '31 – 60 Hari', debtor: 'Debitur Reguler Menengah', balance: 4350000000, clientRate: '2,5%', auditRate: '2,5%', clientAmt: 108800000, auditAmt: 108800000 },
+      { bucket: '61 – 90 Hari', debtor: 'Debitur Reguler Mulai Menunggak', balance: 2000000000, clientRate: '5,0%', auditRate: '5,0%', clientAmt: 100000000, auditAmt: 100000000 },
+      { bucket: '91 – 120 Hari (SICR)', debtor: 'PT Surya Logam (#C-025) — Restrukturisasi', balance: 1150000000, clientRate: '2,0% (Usang)', auditRate: '15,0% (ECL)', clientAmt: 23000000, auditAmt: 172500000, highlight: true },
+      { bucket: '> 120 Hari (Macet)', debtor: 'PT Sentosa Motor (#C-014) — Pihak Berelasi Komisaris', balance: 950000000, clientRate: '0,74% (Intervensi)', auditRate: '53,74% (Macet)', clientAmt: 7000000, auditAmt: 510500000, critical: true }
+    ];
+
+    function setDashAgingPolicy(mode) {
+      const btnAud = document.getElementById('dash-aging-btn-audit');
+      const btnCli = document.getElementById('dash-aging-btn-client');
+
+      if (mode === 'audit') {
+        btnAud.className = 'px-3.5 py-1.5 rounded text-xs font-bold bg-[#14213d] text-white transition';
+        btnCli.className = 'px-3.5 py-1.5 rounded text-xs font-bold bg-[#ece5d4] text-[#14213d] transition';
+        syncAjeState(6, true);
+      } else {
+        btnCli.className = 'px-3.5 py-1.5 rounded text-xs font-bold bg-[#9b2c2c] text-white transition';
+        btnAud.className = 'px-3.5 py-1.5 rounded text-xs font-bold bg-[#ece5d4] text-[#14213d] transition';
+        syncAjeState(6, false);
+      }
+      renderDashAgingTable(mode);
+    }
+
+    function renderDashAgingTable(mode = 'audit') {
+      const tbody = document.getElementById('dash-aging-tbody');
+      if (!tbody) return;
+      let html = '';
+
+      agingBuckets.forEach(row => {
+        const activeAmt = (mode === 'audit') ? row.auditAmt : row.clientAmt;
+        const diff = row.auditAmt - row.clientAmt;
+        const rowClass = row.critical
+          ? 'bg-[#9b2c2c]/10 font-semibold'
+          : (row.highlight ? 'bg-amber-500/10' : '');
+
+        html += `
+          <tr class="${rowClass}">
+            <td class="py-2.5 px-3">${row.bucket}</td>
+            <td class="py-2.5 px-3">${row.debtor}</td>
+            <td class="py-2.5 px-3 text-right font-semibold">${formatRp(row.balance)}</td>
+            <td class="py-2.5 px-3 text-center opacity-80">${row.clientRate}</td>
+            <td class="py-2.5 px-3 text-center font-bold text-[#14213d] dark:text-amber-300">${row.auditRate}</td>
+            <td class="py-2.5 px-3 text-right font-bold">${formatRp(activeAmt)}</td>
+            <td class="py-2.5 px-3 text-right font-bold ${diff > 0 ? 'text-[#9b2c2c] dark:text-red-400' : 'opacity-60'}">
+              ${diff > 0 ? '+' + formatRp(diff) : 'Rp 0'}
+            </td>
+          </tr>
+        `;
+      });
+
+      const totActive = (mode === 'audit') ? 950000000 : 297000000;
+      html += `
+        <tr class="bg-[#e3dac4] dark:bg-[#1c2840] font-extrabold text-[#14213d] dark:text-white border-t-2 brass-rule">
+          <td class="py-3 px-3" colspan="2">TOTAL SUB-LEDGER PIUTANG USAHA & CADANGAN ECL</td>
+          <td class="py-3 px-3 text-right">Rp 14.270.000.000</td>
+          <td class="py-3 px-3 text-center">2,08%</td>
+          <td class="py-3 px-3 text-center">6,66%</td>
+          <td class="py-3 px-3 text-right">${formatRp(totActive)}</td>
+          <td class="py-3 px-3 text-right text-[#9b2c2c] dark:text-red-400">+Rp 653.000.000 (AJE-06)</td>
+        </tr>
+      `;
+      tbody.innerHTML = html;
+    }
+
+    // =====================================================================
+    // TAB 5: CERTIFICATION QUIZ ENGINE
+    // =====================================================================
+    const quizData = [
+      {
+        q: "1. Mengapa faktur fiktif FP-2023-8814 (Rp 580 Juta) tidak ditemukan di Daftar Umur Piutang (Aged AR Sub-ledger) namun muncul di Buku Besar (#11200)?",
+        options: [
+          { text: "A. Merupakan kesalahan posting komputer biasa tanpa niat manipulasi.", correct: false },
+          { text: "B. Dijurnal manual langsung ke akun kontrol GL (Top-level entry) untuk menggelembungkan laba tanpa kartu debitur asli.", correct: true },
+          { text: "C. Karena pelanggan telah melunasi secara tunai sebelum akhir tahun.", correct: false },
+          { text: "D. Karena sistem ERP klien otomatis menghapus faktur di atas Rp 500 Juta.", correct: false }
+        ],
+        exp: "Tepat! Manipulasi pendapatan sering kali dijurnal langsung ke Buku Besar tanpa dokumen pengiriman, memicu selisih rekonsiliasi GL vs Sub-ledger sebesar Rp 580 Juta."
+      },
+      {
+        q: "2. Bagaimana perlakuan audit atas pengiriman ke PT Sentosa Motor (Rp 320 Jt) pada 30 Des 2023 dengan syarat FOB Destination yang baru tiba 4 Jan 2024?",
+        options: [
+          { text: "A. Boleh diakui penjualan 2023 karena barang telah keluar dari gudang penjual.", correct: false },
+          { text: "B. Diakui 50% pada tahun 2023 dan 50% pada tahun 2024.", correct: false },
+          { text: "C. Wajib dieliminasi dari penjualan 2023 (AJE-04) karena kendali baru berpindah saat barang tiba pada 4 Jan 2024.", correct: true },
+          { text: "D. Dicatat sebagai kas dalam perjalanan.", correct: false }
+        ],
+        exp: "Benar! Sesuai PSAK 72, syarat FOB Destination menahan kendali dan risiko pada penjual hingga barang diterima di gudang pembeli."
+      },
+      {
+        q: "3. Apa tindakan auditor atas piutang macet >120 hari PT Sentosa Motor (Rp 950 Jt) yang tidak dicadangkan klien karena alasan hubungan keluarga Komisaris?",
+        options: [
+          { text: "A. Menyetujui kebijakan klien asalkan ada surat jaminan lisan Komisaris.", correct: false },
+          { text: "B. Mengusulkan penambahan cadangan ECL (AJE-06 Rp 653 Jt) dan mewajibkan pengungkapan pihak berelasi di CALK (SA 550).", correct: true },
+          { text: "C. Menghapusbukukan seluruh aset tetap perusahaan.", correct: false },
+          { text: "D. Mengabaikannya karena pihak berelasi bebas risiko gagal bayar.", correct: false }
+        ],
+        exp: "Sangat tepat! SA 550 dan PSAK 71 mewajibkan penilaian objektif atas risiko kredit dan pengungkapan penuh transaksi hubungan istimewa."
+      },
+      {
+        q: "4. Jika manajemen PT Cakrawala menolak seluruh usulan AJE sehingga laba sebelum pajak overstated Rp 1,403 Miliar (36,4% EBT), opini apa yang wajib diterbitkan KAP?",
+        options: [
+          { text: "A. Opini Tanpa Modifikasian (Wajar Tanpa Pengecualian).", correct: false },
+          { text: "B. Opini Wajar Dengan Pengecualian (Qualified Opinion).", correct: false },
+          { text: "C. Opini Tidak Wajar (Adverse Opinion) sesuai SA 705 karena salah saji bersifat material dan pervasif.", correct: true },
+          { text: "D. Menolak memberikan opini (Disclaimer of Opinion) karena pembatasan ruang lingkup.", correct: false }
+        ],
+        exp: "Tepat sekali! Bukti audit telah diperoleh lengkap (bukan pembatasan lingkup), dan salah saji 36,4% EBT sangat material serta pervasif, sehingga wajib diterbitkan Adverse Opinion."
+      },
+      {
+        q: "5. Prosedur manakah yang paling efektif untuk mendeteksi penjualan yang sudah dikirim (FOB Shipping Point) namun belum difakturkan seperti kasus PT Mitra Kencana (Rp 210 Jt)?",
+        options: [
+          { text: "A. Melakukan vouching dari Jurnal Penjualan mundur ke Surat Jalan.", correct: false },
+          { text: "B. Melakukan tracing (penelusuran maju) dari dokumen Surat Jalan fisik akhir tahun ke Faktur dan Jurnal Penjualan.", correct: true },
+          { text: "C. Mengirim konfirmasi hanya kepada pelanggan bersaldo nol.", correct: false },
+          { text: "D. Menghitung ulang beban penyusutan gedung kantor.", correct: false }
+        ],
+        exp: "Sempurna! Tracing dari Surat Jalan ke Jurnal Penjualan menguji asersi Kelengkapan (Completeness) untuk menemukan pengiriman yang belum ditagih."
+      }
+    ];
+
+    let dashQuizIdx = 0;
+    let dashQuizScore = 0;
+
+    function renderDashQuiz() {
+      const item = quizData[dashQuizIdx];
+      document.getElementById('dash-quiz-q').textContent = item.q;
+      document.getElementById('dash-quiz-prog').textContent = `Soal ${dashQuizIdx + 1} dari ${quizData.length}`;
+      const fb = document.getElementById('dash-quiz-fb');
+      fb.className = 'hidden p-3 rounded text-xs';
+      document.getElementById('dash-quiz-next').classList.add('hidden');
+
+      const optsBox = document.getElementById('dash-quiz-opts');
+      optsBox.innerHTML = '';
+      item.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'w-full text-left p-2.5 rounded bg-white dark:bg-slate-900 border hairline-rule hover:border-[#b08d57] transition font-medium';
+        btn.textContent = opt.text;
+        btn.onclick = () => answerDashQuiz(i, opt.correct);
+        optsBox.appendChild(btn);
+      });
+    }
+
+    function answerDashQuiz(selectedIdx, isCorrect) {
+      const item = quizData[dashQuizIdx];
+      const buttons = document.getElementById('dash-quiz-opts').querySelectorAll('button');
+      buttons.forEach((b, idx) => {
+        b.onclick = null;
+        if (item.options[idx].correct) {
+          b.className = 'w-full text-left p-2.5 rounded bg-[#2d5a4a]/20 border-2 border-[#2d5a4a] font-bold text-[#2d5a4a] dark:text-emerald-300';
+        } else if (idx === selectedIdx) {
+          b.className = 'w-full text-left p-2.5 rounded bg-[#9b2c2c]/20 border-2 border-[#9b2c2c] font-bold text-[#9b2c2c] dark:text-red-300';
+        }
+      });
+
+      const fb = document.getElementById('dash-quiz-fb');
+      fb.classList.remove('hidden');
+      if (isCorrect) {
+        dashQuizScore += 20;
+        playSound('success');
+        document.getElementById('dash-quiz-score').textContent = `SKOR: ${dashQuizScore} / 100`;
+        fb.className = 'p-3 rounded text-xs bg-[#2d5a4a]/15 text-[#2d5a4a] dark:text-emerald-300 font-medium';
+        fb.innerHTML = `<strong>✓ Jawaban Tepat (+20 Poin)!</strong> ${item.exp}`;
+      } else {
+        playSound('stamp');
+        fb.className = 'p-3 rounded text-xs bg-[#9b2c2c]/15 text-[#9b2c2c] dark:text-red-300 font-medium';
+        fb.innerHTML = `<strong>✕ Kurang Tepat.</strong> ${item.exp}`;
+      }
+
+      const nextBtn = document.getElementById('dash-quiz-next');
+      nextBtn.classList.remove('hidden');
+      nextBtn.textContent = (dashQuizIdx === quizData.length - 1) ? 'Ulangi Kuis Dari Awal 🔄' : 'Soal Berikutnya ➔';
+    }
+
+    function nextDashQuiz() {
+      if (dashQuizIdx < quizData.length - 1) {
+        dashQuizIdx++;
+      } else {
+        dashQuizIdx = 0;
+        dashQuizScore = 0;
+        document.getElementById('dash-quiz-score').textContent = 'SKOR: 0 / 100';
+      }
+      playSound('flap');
+      renderDashQuiz();
+    }
+
+    // =====================================================================
+    // VIEW 2: 3D LIVING BOOK RENDERER (CHAPTERS 1 TO 5)
+    // =====================================================================
+    function goToBookChapter(ch) {
+      if (ch < 1 || ch > 5) return;
+      currentBookChapter = ch;
+      for (let i = 1; i <= 5; i++) {
+        const tab = document.getElementById(`book-tab-${i}`);
+        tab.className = (i === ch)
+          ? 'px-3.5 py-2 text-xs font-bold rounded-t bg-[#14213d] text-[#f7f4ec] border-t-2 border-[#b08d57] whitespace-nowrap'
+          : 'px-3.5 py-2 text-xs font-semibold rounded-t bg-[#ece5d4] dark:bg-slate-800 text-[#14213d] dark:text-slate-200 whitespace-nowrap';
+      }
+      document.getElementById('book-ch-badge').textContent = `BAB ${ch} DARI 5`;
+      document.getElementById('book-prev-btn').disabled = (ch === 1);
+      document.getElementById('book-next-btn').disabled = (ch === 5);
+      playSound('flap');
+      renderBookChapter(ch);
+    }
+
+    function stepBookChapter(delta) {
+      goToBookChapter(currentBookChapter + delta);
+    }
+
+    function renderBookChapter(ch) {
+      const left = document.getElementById('book-page-left');
+      const right = document.getElementById('book-page-right');
+
+      if (ch === 1) {
+        left.innerHTML = `
+          <div class="text-[11px] font-bold uppercase tracking-widest text-[#8a6a35]">BAB 1 • ARENS CH. 14 & 16 • KKP-ENG-2023-SALES</div>
+          <h2 class="font-charter text-2xl font-bold text-[#14213d] dark:text-white border-b-2 brass-rule pb-2">Orientasi Siklus Penjualan & Ambang Batas Materialitas</h2>
+          <p class="text-xs sm:text-sm leading-relaxed opacity-90">
+            Siklus penjualan dan penagihan mencakup transfer barang kepada pelanggan dan penerimaan kas pelunasannya. Pada audit <strong>PT Cakrawala Prima Perkasa</strong> (Distributor Suku Cadang Otomotif), auditor menetapkan ambang batas salah saji sebelum menguji kelima kelas transaksi.
+          </p>
+          <div class="p-3.5 rounded charter-panel text-xs space-y-1">
+            <div class="font-bold text-[#14213d] dark:text-amber-300">Parameter Kunci Tahun Buku 2023 (Unaudited):</div>
+            <div>• Total Penjualan Bersih: <strong>Rp 54.200.000.000</strong></div>
+            <div>• Laba Sebelum Pajak (EBT): <strong>Rp 3.850.000.000</strong></div>
+            <div>• Akun Kontrol Piutang Usaha (#11200): <strong>Rp 14.850.000.000</strong></div>
+            <div>• Total Aset Entitas: <strong>Rp 38.623.000.000</strong></div>
+          </div>
+          <div class="p-3 rounded bg-[#fff9db] dark:bg-amber-950/40 border border-amber-400 text-[#5c4b12] dark:text-amber-200 text-xs">
+            <strong>📌 Catatan Senior Auditor:</strong> Planning Materiality ditetapkan 5,2% dari EBT (Rp 200,2 Juta) dan Tolerable Error 70% PM (Rp 140,1 Juta). Setiap salah saji di atas Rp 140,1 Juta wajib diusulkan AJE!
+          </div>
+        `;
+        right.innerHTML = `
+          <div class="p-4 rounded charter-card space-y-3">
+            <div class="flex justify-between items-center border-b hairline-rule pb-2">
+              <span class="font-charter font-bold text-base text-[#14213d] dark:text-white">🧮 Ringkasan Ambang Batas Materialitas</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-[#b08d57] text-white">POP-UP 3D</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center text-xs">
+              <div class="p-2.5 rounded charter-panel">
+                <div class="text-[10px] opacity-75">Planning Mat. (5,2%)</div>
+                <div class="font-bold text-sm mt-1">Rp 200,2 Jt</div>
+              </div>
+              <div class="p-2.5 rounded charter-panel">
+                <div class="text-[10px] opacity-75">Tolerable Error (70%)</div>
+                <div class="font-bold text-sm text-[#2d5a4a] dark:text-emerald-400 mt-1">Rp 140,1 Jt</div>
+              </div>
+              <div class="p-2.5 rounded charter-panel">
+                <div class="text-[10px] opacity-75">Trivial SUM (5%)</div>
+                <div class="font-bold text-sm mt-1">Rp 10,0 Jt</div>
+              </div>
+            </div>
+            <p class="text-xs opacity-85">
+              Buka <strong>Tab 1 di Command Center</strong> untuk menggunakan kalkulator materialitas interaktif penuh.
+            </p>
+          </div>
+          <div class="p-4 rounded border border-dashed border-[#b08d57] bg-[#ece5d4]/50 dark:bg-slate-800/40 text-xs space-y-2">
+            <div class="font-bold text-[#14213d] dark:text-amber-300">📑 Lipatan Kertas Interaktif (Bongkar Miskonsepsi):</div>
+            <p>Manajemen mengklaim temuan faktur fiktif Rp 580 Jt tidak material karena hanya 1,07% dari omzet Rp 54,2 Miliar. Faktanya, Rp 580 Jt adalah <strong>15,06% dari EBT</strong> dan merupakan tindak kecurangan (ISA 240)!</p>
+          </div>
+        `;
+      } else if (ch === 2) {
+        left.innerHTML = `
+          <div class="text-[11px] font-bold uppercase tracking-widest text-[#8a6a35]">BAB 2 • PENGUJIAN PENGENDALIAN & ASERSI KETERJADIAN</div>
+          <h2 class="font-charter text-2xl font-bold text-[#14213d] dark:text-white border-b-2 brass-rule pb-2">Three-Way Matching & Verifikasi Faktur Fiktif</h2>
+          <p class="text-xs sm:text-sm leading-relaxed opacity-90">
+            Asersi Keterjadian (Occurrence) memastikan penjualan yang dibukukan benar-benar dikirim kepada pelanggan yang sah. Auditor memverifikasi kecocokan 3 dokumen: <strong>Customer PO, Surat Jalan (DO), dan Faktur Penjualan</strong>.
+          </p>
+          <div class="p-3.5 rounded charter-panel text-xs space-y-1.5">
+            <div class="font-bold text-[#9b2c2c] dark:text-red-400">Temuan Kritis FP-2023-8814 (PT Gemilang Autoparts):</div>
+            <div>• Nilai Faktur: <strong>Rp 580.000.000</strong> (Dicatat 31 Des 2023).</div>
+            <div>• Surat Jalan: <strong>NIHIL</strong> (Barang fisik masih ada di gudang saat Stock Opname).</div>
+            <div>• Rekonsiliasi GL #11200 (Rp 14,85 M) vs Sub-Ledger (Rp 14,27 M) memiliki selisih <strong>Rp 580 Jt</strong> akibat jurnal manual fiktif ini.</div>
+          </div>
+        `;
+        right.innerHTML = `
+          <div class="p-4 rounded charter-card space-y-3 text-xs">
+            <div class="font-charter font-bold text-base text-[#14213d] dark:text-white border-b hairline-rule pb-2">
+              📂 Status Persetujuan AJE-03 (Faktur Fiktif Rp 580 Jt)
+            </div>
+            <p>Gunakan tombol di bawah untuk menguji dampak penerimaan/penolakan koreksi faktur fiktif FP-2023-8814 secara langsung:</p>
+            <div class="flex items-center justify-between p-3 rounded charter-panel">
+              <span class="font-bold">Setujui AJE-03 (Eliminasi Rp 580 Jt):</span>
+              <label class="aje-switch">
+                <input type="checkbox" id="book-aje-3" ${ajeState[3] ? 'checked' : ''} onchange="syncAjeState(3, this.checked)">
+                <span class="aje-slider"></span>
+              </label>
+            </div>
+          </div>
+        `;
+      } else if (ch === 3) {
+        left.innerHTML = `
+          <div class="text-[11px] font-bold uppercase tracking-widest text-[#8a6a35]">BAB 3 • ASERSI PISAH BATAS (CUT-OFF) & PSAK 72</div>
+          <h2 class="font-charter text-2xl font-bold text-[#14213d] dark:text-white border-b-2 brass-rule pb-2">Pengujian Pisah Batas Pengiriman Akhir Tahun</h2>
+          <p class="text-xs sm:text-sm leading-relaxed opacity-90">
+            Berdasarkan PSAK 72, pendapatan diakui saat pengendalian atas barang beralih ke pelanggan. Auditor menemukan 3 penyimpangan pisah batas pada akhir Desember 2023:
+          </p>
+          <ul class="text-xs space-y-2 list-disc pl-4">
+            <li><strong>PT Sentosa Motor (FP-8813 • Rp 320 Jt):</strong> Syarat FOB Destination, dikirim 30 Des 2023 namun tiba 4 Jan 2024. Wajib dieliminasi (AJE-04).</li>
+            <li><strong>PT Mitra Kencana (SJ-7453 • Rp 210 Jt):</strong> Syarat FOB Shipping Point, dikirim 30 Des 2023 namun baru difakturkan 2 Jan 2024. Wajib diakui (AJE-05).</li>
+            <li><strong>PT Bintang Timur (Rp 200 Jt):</strong> Barang konsinyasi belum terjual. Wajib dibatalkan (AJE-01 & 01B).</li>
+          </ul>
+        `;
+        right.innerHTML = `
+          <div class="p-4 rounded charter-card space-y-3 text-xs">
+            <div class="font-charter font-bold text-base text-[#14213d] dark:text-white border-b hairline-rule pb-2">
+              🚚 Kontrol AJE Pisah Batas & Konsinyasi
+            </div>
+            <div class="space-y-2">
+              <div class="flex items-center justify-between p-2.5 rounded charter-panel">
+                <span><strong>AJE-01 & 01B:</strong> Konsinyasi Bintang Timur (-Rp 60 Jt EBT)</span>
+                <label class="aje-switch"><input type="checkbox" id="book-aje-1" ${ajeState[1] ? 'checked' : ''} onchange="syncAjeState(1, this.checked)"><span class="aje-slider"></span></label>
+              </div>
+              <div class="flex items-center justify-between p-2.5 rounded charter-panel">
+                <span><strong>AJE-04:</strong> FOB Destination Sentosa Motor (-Rp 320 Jt)</span>
+                <label class="aje-switch"><input type="checkbox" id="book-aje-4" ${ajeState[4] ? 'checked' : ''} onchange="syncAjeState(4, this.checked)"><span class="aje-slider"></span></label>
+              </div>
+              <div class="flex items-center justify-between p-2.5 rounded charter-panel">
+                <span><strong>AJE-05:</strong> FOB Shipping Point Mitra Kencana (+Rp 210 Jt)</span>
+                <label class="aje-switch"><input type="checkbox" id="book-aje-5" ${ajeState[5] ? 'checked' : ''} onchange="syncAjeState(5, this.checked)"><span class="aje-slider"></span></label>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (ch === 4) {
+        left.innerHTML = `
+          <div class="text-[11px] font-bold uppercase tracking-widest text-[#8a6a35]">BAB 4 • ASERSI PENILAIAN (PSAK 71) & PIHAK BERELASI (SA 550)</div>
+          <h2 class="font-charter text-2xl font-bold text-[#14213d] dark:text-white border-b-2 brass-rule pb-2">Evaluasi Cadangan Kerugian Piutang (ECL)</h2>
+          <p class="text-xs sm:text-sm leading-relaxed opacity-90">
+            Piutang usaha wajib disajikan sebesar Nilai Realisasi Bersih (NRV). Klien hanya membentuk cadangan Rp 297.000.000, sedangkan perhitungan Expected Credit Loss (ECL) auditor menunjukkan kebutuhan <strong>Rp 950.000.000</strong>.
+          </p>
+          <div class="p-3.5 rounded charter-panel text-xs space-y-1">
+            <div class="font-bold text-[#9b2c2c] dark:text-red-400">Penyebab Kekurangan Cadangan Rp 653.000.000 (AJE-06):</div>
+            <div>1. <strong>PT Sentosa Motor (#C-014):</strong> Menunggak &gt;120 hari sebesar Rp 950 Jt. Tidak dicadangkan klien karena kerabat Komisaris.</div>
+            <div>2. <strong>PT Surya Logam (#C-025):</strong> Menunggak 91-120 hari sebesar Rp 1,15 Miliar hanya dicadangkan 2% (seharusnya 15%).</div>
+          </div>
+        `;
+        right.innerHTML = `
+          <div class="p-4 rounded charter-card space-y-3 text-xs">
+            <div class="font-charter font-bold text-base text-[#14213d] dark:text-white border-b hairline-rule pb-2">
+              📊 Kontrol AJE Penilaian Cadangan & Kas Transit
+            </div>
+            <div class="space-y-2">
+              <div class="flex items-center justify-between p-2.5 rounded charter-panel">
+                <span><strong>AJE-02:</strong> Reklasifikasi Kas Transit (-Rp 650 Jt Piutang)</span>
+                <label class="aje-switch"><input type="checkbox" id="book-aje-2" ${ajeState[2] ? 'checked' : ''} onchange="syncAjeState(2, this.checked)"><span class="aje-slider"></span></label>
+              </div>
+              <div class="flex items-center justify-between p-2.5 rounded charter-panel">
+                <span><strong>AJE-06:</strong> Penyesuaian Cadangan ECL PSAK 71 (-Rp 653 Jt EBT)</span>
+                <label class="aje-switch"><input type="checkbox" id="book-aje-6" ${ajeState[6] ? 'checked' : ''} onchange="syncAjeState(6, this.checked)"><span class="aje-slider"></span></label>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        left.innerHTML = `
+          <div class="text-[11px] font-bold uppercase tracking-widest text-[#8a6a35]">BAB 5 • IKHTISAR AJE & PERUMUSAN OPINI AUDIT (SA 700 / SA 705)</div>
+          <h2 class="font-charter text-2xl font-bold text-[#14213d] dark:text-white border-b-2 brass-rule pb-2">Kesimpulan Akhir & Keputusan Opini Auditor</h2>
+          <p class="text-xs sm:text-sm leading-relaxed opacity-90">
+            Apabila manajemen PT Cakrawala Prima Perkasa menerima dan membukukan keenam usulan AJE, maka Laba Sebelum Pajak terkoreksi dari Rp 3,850 Miliar menjadi <strong>Rp 2,447 Miliar</strong>, dan KAP menerbitkan <strong>Opini Tanpa Modifikasian dengan Paragraf Penekanan Suatu Hal</strong>.
+          </p>
+          <p class="text-xs sm:text-sm leading-relaxed opacity-90">
+            Sebaliknya, apabila manajemen menolak membukukan penyesuaian tersebut, laporan keuangan mengandung salah saji material dan pervasif (36,4% dari EBT), sehingga KAP wajib menerbitkan <strong>Opini Tidak Wajar (Adverse Opinion)</strong>.
+          </p>
+        `;
+        right.innerHTML = `
+          <div class="p-4 rounded charter-card space-y-3 text-xs">
+            <div class="font-charter font-bold text-base text-[#14213d] dark:text-white border-b hairline-rule pb-2">
+              ⚖️ Pintasan Keputusan Eksekutif
+            </div>
+            <p>Kembali ke tampilan <strong>Executive Command Center</strong> untuk meninjau grafik perbandingan penuh dan menyelesaikan kuis sertifikasi auditor.</p>
+            <button onclick="switchMainView('dashboard')" class="w-full py-2.5 rounded bg-[#14213d] text-[#f7f4ec] font-bold hover:opacity-95 transition">
+              📊 Buka Executive Command Center Sekarang
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    // Keyboard navigation for 3D Book view
+    document.addEventListener('keydown', (e) => {
+      if (currentMainView === 'book') {
+        if (e.key === 'ArrowRight' && currentBookChapter < 5) stepBookChapter(1);
+        if (e.key === 'ArrowLeft' && currentBookChapter > 1) stepBookChapter(-1);
+      }
+    });
+
+    // Initialize Application on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      recalculateAllMetrics();
+      updateDashMateriality();
+      evaluateDashFinding(580000000, 'Faktur Fiktif FP-8814 PT Gemilang Autoparts (AJE-03)', true);
+      inspectDashDoc(2);
+      selectDashCutoff(1);
+      renderDashAgingTable('audit');
+      renderDashQuiz();
+    });
+  </script>
+</body>
+</html>
