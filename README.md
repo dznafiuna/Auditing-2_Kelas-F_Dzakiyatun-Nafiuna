@@ -14,23 +14,23 @@
 * Dokumen laporan & diagram tersedia di folder **[Pertemuan 2](./Pertemuan%202)**.
 
 ### Pertemuan 3 — Anatomi Siklus Audit & Buku 3D Interaktif
-* **Anatomi Interaktif Siklus Penjualan (Utama):** [Jalankan Web Interaktif](https://dznafiuna.github.io/Auditing-2_Kelas-F_Dzakiyatun-Nafiuna/Pertemuan%203/Anatomi_Interaktif_Audit_Siklus_Penjualan_PT_Cakrawala_Pri.html)
+* **Anatomi Interaktif Audit (Gemini):** [Jalankan Web Interaktif](https://dznafiuna.github.io/Auditing-2_Kelas-F_Dzakiyatun-Nafiuna/Pertemuan%203/gemini%20anatomi_interaktif_audit_pt_cakrawala.html)
 * **Anatomi Interaktif Audit PT Cakrawala (Metrology Rig):** [Jalankan Web Interaktif](https://dznafiuna.github.io/Auditing-2_Kelas-F_Dzakiyatun-Nafiuna/Pertemuan%203/anatomi_interaktif_audit_pt_cakrawala.html)
-* **Anatomi Interaktif Audit (Versi Gemini):** [Jalankan Web Interaktif](https://dznafiuna.github.io/Auditing-2_Kelas-F_Dzakiyatun-Nafiuna/Pertemuan%203/gemini%20anatomi_interaktif_audit_pt_cakrawala.html)
+* **Anatomi Interaktif Siklus Penjualan:** [Jalankan Web Interaktif](https://dznafiuna.github.io/Auditing-2_Kelas-F_Dzakiyatun-Nafiuna/Pertemuan%203/Anatomi_Interaktif_Audit_Siklus_Penjualan_PT_Cakrawala_Pri.html)
+* **Executive Audit Command Center — Living Book 3D (Gemini):** [Jalankan Buku 3D](https://dznafiuna.github.io/Auditing-2_Kelas-F_Dzakiyatun-Nafiuna/Pertemuan%203/gemini%20executive_audit_command_center_living_book_3d.html)
 * **Interactive 3D Living Book — Audit Siklus Penjualan & Penagihan:** [Jalankan Buku 3D](https://dznafiuna.github.io/Auditing-2_Kelas-F_Dzakiyatun-Nafiuna/Pertemuan%203/Interactive_3D_Living_Book__Audit_Siklus_Penjualan___Penag.html)
-* **Executive Audit Command Center — Living Book 3D:** [Jalankan Buku 3D](https://dznafiuna.github.io/Auditing-2_Kelas-F_Dzakiyatun-Nafiuna/Pertemuan%203/gemini%20executive_audit_command_center_living_book_3d.html)
 * Seluruh file mentah tersedia di folder **[Pertemuan 3](./Pertemuan%203)**.
 
 ### Pertemuan 4 — Diagram Arsitektur & Living Book (AI Studio)
 * **Arsitektur & Simulator Audit Sampling Piutang (Gemini):** [Buka di Gemini](https://share.gemini.google/7Bu4JNcTPSeV)
+* **3D Isometric Audit & Logistics Builder (AI Studio) (Update):** [Buka di AI Studio](https://ai.studio/apps/3f77d9c4-c3ce-42b2-a713-3be0f08f67e2)
 * **Cakrawala Isometric Audit Builder (AI Studio):** [Buka di AI Studio](https://ai.studio/apps/3a78e4c2-30ae-453f-8221-6f1cad9917ab)
-* **3D Isometric Audit & Logistics Builder (AI Studio):** [Buka di AI Studio](https://ai.studio/apps/3f77d9c4-c3ce-42b2-a713-3be0f08f67e2)
 * Dokumen & diagram arsitektur tersedia di folder **[Pertemuan 4](./Pertemuan%204)**.
 
 ### Pertemuan 5 — Diorama Isometrik 3D Siklus Penjualan
+* **Diorama 3D Interaktif Proses Audit PT Cakrawala Prima Perkasa (Update):** [Jalankan Diorama 3D](https://dznafiuna.github.io/Auditing-2_Kelas-F_Dzakiyatun-Nafiuna/Pertemuan%205/Diorama_3D_Interaktif_Proses_Audit_PT_Cakrawala_Prima_Perk.html)
 * **Diorama 3D Interaktif Audit Siklus Penjualan (Utama):** [Jalankan Diorama 3D](https://dznafiuna.github.io/Auditing-2_Kelas-F_Dzakiyatun-Nafiuna/Pertemuan%205/Diorama_3D_Interaktif_Audit_Siklus_Penjualan_PT_Cakrawala_%20(1).html)
-* **Diorama 3D Interaktif Proses Audit PT Cakrawala Prima Perkasa:** [Jalankan Diorama 3D](https://dznafiuna.github.io/Auditing-2_Kelas-F_Dzakiyatun-Nafiuna/Pertemuan%205/Diorama_3D_Interaktif_Proses_Audit_PT_Cakrawala_Prima_Perk.html)
 * Seluruh file & gambar referensi tersedia di folder **[Pertemuan 5](./Pertemuan%205)**.
 
 ### Pertemuan 6 — Video Presentasi AI (Google Vids)
-* **Video Presentasi (`Hasil Video.mp4`) & Naskah Sesi 1–4:** Tersedia lengkap di folder **[Pertemuan 6](./Pertemuan%206)**.
+* **Video (`Hasil Video.mp4`) & Naskah Sesi 1–4:** Tersedia lengkap di folder **[Pertemuan 6](./Pertemuan%206)**.
