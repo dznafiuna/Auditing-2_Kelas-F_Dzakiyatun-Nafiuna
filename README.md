@@ -28,8 +28,8 @@
 * Dokumen & diagram arsitektur tersedia di folder **[Pertemuan 4](./Pertemuan%204)**.
 
 ### Pertemuan 5 — Diorama Isometrik 3D Siklus Penjualan
+* **Diorama 3D Interaktif Audit Siklus Penjualan (Utama):** [Jalankan Diorama 3D](https://dznafiuna.github.io/Auditing-2_Kelas-F_Dzakiyatun-Nafiuna/Pertemuan%205/Diorama_3D_Interaktif_Audit_Siklus_Penjualan_PT_Cakrawala_%20(1).html)
 * **Diorama 3D Interaktif Proses Audit PT Cakrawala Prima Perkasa:** [Jalankan Diorama 3D](https://dznafiuna.github.io/Auditing-2_Kelas-F_Dzakiyatun-Nafiuna/Pertemuan%205/Diorama_3D_Interaktif_Proses_Audit_PT_Cakrawala_Prima_Perk.html)
-* **Diorama 3D Interaktif Audit Siklus Penjualan:** [Jalankan Diorama 3D](https://dznafiuna.github.io/Auditing-2_Kelas-F_Dzakiyatun-Nafiuna/Pertemuan%205/Diorama_3D_Interaktif_Audit_Siklus_Penjualan_PT_Cakrawala_%20(1).html)
 * Seluruh file & gambar referensi tersedia di folder **[Pertemuan 5](./Pertemuan%205)**.
 
 ### Pertemuan 6 — Video Presentasi AI (Google Vids)
